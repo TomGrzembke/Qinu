@@ -78,14 +78,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cooldownPerRarity:
-  - 3
-  - 2
+  - 3.5
+  - 2.4
   - 1.2
   - 0.6
   abilitySO: {fileID: 11400000, guid: 769a8b8c1f113ed4295136fdfd52faf9, type: 2}
   speedPerRarity:
-  - -15
-  - -17
   - -22
-  - -27
+  - -25
+  - -26
+  - -30
   duration: 0.3

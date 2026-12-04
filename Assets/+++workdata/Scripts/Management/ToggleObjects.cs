@@ -4,21 +4,21 @@ using UnityEngine;
 /// <summary> Used for Toggling Objects like Buttons </summary>
 public class ToggleObjects : MonoBehaviour
 {
-    [SerializeField] List<GameObject> toggleObjects;
-    [SerializeField] bool defaultState;
-    bool active;
+    [SerializeField] protected List<GameObject> toggleObjects;
+    [SerializeField] protected bool defaultState;
+    protected bool active;
 
     void Awake()
     {
         Toggle(defaultState);
     }
 
-    public void Toggle()
+    public virtual void Toggle()
     {
         Toggle(!active);
     }
 
-    public void Toggle(bool state)
+    public virtual void Toggle(bool state)
     {
         active = state;
 

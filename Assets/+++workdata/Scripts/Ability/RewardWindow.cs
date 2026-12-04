@@ -23,6 +23,7 @@ public class RewardWindow : MonoBehaviour
     [SerializeField] AbilityExchange abilityExchange;
     [field: SerializeField] public bool InAbilityExchange { get; private set; } 
     [field: SerializeField] public bool InAbilitySelect { get; private set; }
+    [SerializeField] ToggleAnimationState blockerState;
 
     public static RewardWindow Instance;
     GameObject[] rewards;
@@ -57,6 +58,8 @@ public class RewardWindow : MonoBehaviour
         }
 
         MinigameManager.Instance.CageBall();
+        blockerState.Toggle(true);
+
         SoundManager.Instance.PlaySound(SoundType.AbilityPopup);
         StopChoicePressedAnimation();
 
@@ -272,6 +275,8 @@ public class RewardWindow : MonoBehaviour
     {
         CancelPendingExchange();
         MinigameManager.Instance.ReleaseBall();
+        blockerState.Toggle(false);
+
         AbilitySlotManager.Instance.SetSelectable(false);
 
         StopChoicePressedAnimation();

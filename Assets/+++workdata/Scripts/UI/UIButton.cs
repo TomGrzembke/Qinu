@@ -14,9 +14,11 @@ public class UIButton : MonoBehaviour
     [SerializeField, Min(0f), Tooltip("How long the cursor must remain outside before hover visuals are removed. Higher values prevent flickering near the edge of a button.")] float hoverSwitchCooldown = .08f;
     [SerializeField] SoundType onClickSFX = SoundType.ButtonClick;
 
+    [SerializeField] Transform scaler;
+    [SerializeField] TextMeshProUGUI textComponent;
+
     const string BUTTON_NAME_SYNTAX = "[Button]";
     const string TEXT_NAME_SYNTAX = "[Text]";
-    TextMeshProUGUI textComponent;
     Coroutine scaleRoutine;
     Coroutine hoverSwitchRoutine;
     BoolLock hoveredBoolLock = new();
@@ -37,7 +39,6 @@ public class UIButton : MonoBehaviour
     private void OnValidateCall()
     {
         name = BUTTON_NAME_SYNTAX + " " + buttonName;
-        textComponent = GetComponentInChildren<TextMeshProUGUI>();
 
         if (textComponent == null) return;
 
@@ -47,7 +48,7 @@ public class UIButton : MonoBehaviour
 
     public void ClickedAnim()
     {
-        transform.localScale = Vector3.one;
+        scaler.localScale = Vector3.one;
 
         if (scaleRoutine != null)
         {
@@ -65,7 +66,7 @@ public class UIButton : MonoBehaviour
         while (scaledTime < scaleTime)
         {
             scaledTime += Time.deltaTime;
-            transform.localScale = Vector3.Lerp(transform.localScale, new Vector3(scaleOnClick, scaleOnClick), scaledTime / scaleTime);
+            scaler.localScale = Vector3.Lerp(scaler.localScale, new Vector3(scaleOnClick, scaleOnClick), scaledTime / scaleTime);
             yield return null;
         }
 
@@ -73,7 +74,7 @@ public class UIButton : MonoBehaviour
         while (scaledTime < scaleTime)
         {
             scaledTime += Time.deltaTime;
-            transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one, scaledTime / scaleTime);
+            scaler.localScale = Vector3.Lerp(scaler.localScale, Vector3.one, scaledTime / scaleTime);
             yield return null;
         }
     }
@@ -115,13 +116,11 @@ public class UIButton : MonoBehaviour
     {
         if (hoveredBoolLock.IsLocked)
         {
-            transform.localScale = new Vector3(scaleHover, scaleHover);
-
+            scaler.localScale = new Vector3(scaleHover, scaleHover);
         }
         else
         {
-            transform.localScale = Vector3.one;
-
+            scaler.localScale = Vector3.one;
         }
     }
 

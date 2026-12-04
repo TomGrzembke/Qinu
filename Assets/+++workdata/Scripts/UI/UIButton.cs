@@ -2,6 +2,7 @@ using MyBox;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary> Attach this to the text component of a button to match its naming and get some basic scale animations </summary>
 public class UIButton : MonoBehaviour
@@ -16,6 +17,7 @@ public class UIButton : MonoBehaviour
 
     [SerializeField] Transform scaler;
     [SerializeField] TextMeshProUGUI textComponent;
+    [SerializeField] Button button;
 
     const string BUTTON_NAME_SYNTAX = "[Button]";
     const string TEXT_NAME_SYNTAX = "[Text]";
@@ -28,6 +30,12 @@ public class UIButton : MonoBehaviour
 
     void Awake() => OnValidateCall();
 
+    void Start()
+    {
+        button.onClick.RemoveListener(ClickedAnim);
+        button.onClick.AddListener(ClickedAnim);
+    }
+
     void OnDisable()
     {
         hoverSwitchRoutine = null;
@@ -36,7 +44,7 @@ public class UIButton : MonoBehaviour
         RefreshHoverScale();
     }
 
-    private void OnValidateCall()
+    void OnValidateCall()
     {
         name = BUTTON_NAME_SYNTAX + " " + buttonName;
 
@@ -54,6 +62,8 @@ public class UIButton : MonoBehaviour
         {
             StopCoroutine(scaleRoutine);
         }
+
+        if(!gameObject.activeInHierarchy) return;
 
         scaleRoutine = StartCoroutine(ScaleAnim());
 
@@ -77,6 +87,8 @@ public class UIButton : MonoBehaviour
             scaler.localScale = Vector3.Lerp(scaler.localScale, Vector3.one, scaledTime / scaleTime);
             yield return null;
         }
+
+        OnHover(pointerHovered);
     }
 
     public void OnHover(bool condition)

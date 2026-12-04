@@ -137,6 +137,7 @@ MonoBehaviour:
   onClickSFX: 2
   scaler: {fileID: 8111598171624095345}
   textComponent: {fileID: 4989767012262521468}
+  button: {fileID: 1166175638878950633}
 --- !u!222 &5270291908452194902
 CanvasRenderer:
   m_ObjectHideFlags: 0

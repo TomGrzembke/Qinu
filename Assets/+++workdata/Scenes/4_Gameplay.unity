@@ -3647,6 +3647,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1192011768}
     - target: {fileID: 173902013376082554, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 173902013376082554, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -4024,6 +4028,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 1282740529}
+    - target: {fileID: 173902013376082554, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 173902013376082554, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2

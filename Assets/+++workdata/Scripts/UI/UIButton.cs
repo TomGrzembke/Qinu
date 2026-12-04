@@ -2,6 +2,8 @@ using MyBox;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary> Attach this to the text component of a button to match its naming and get some basic scale animations </summary>
@@ -18,6 +20,7 @@ public class UIButton : MonoBehaviour
     [SerializeField] Transform scaler;
     [SerializeField] TextMeshProUGUI textComponent;
     [SerializeField] Button button;
+    [SerializeField] EventTrigger eventTrigger;
 
     const string BUTTON_NAME_SYNTAX = "[Button]";
     const string TEXT_NAME_SYNTAX = "[Text]";
@@ -34,6 +37,10 @@ public class UIButton : MonoBehaviour
     {
         button.onClick.RemoveListener(ClickedAnim);
         button.onClick.AddListener(ClickedAnim);
+
+        RemoveTriggerListeners();
+        AddTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
+        AddTriggerListener(EventTriggerType.PointerExit, PointerExit);
     }
 
     void OnDisable()
@@ -42,6 +49,14 @@ public class UIButton : MonoBehaviour
         pointerHovered = false;
         hoveredBoolLock.RemoveInstigator(this);
         RefreshHoverScale();
+
+        RemoveTriggerListeners();
+    }
+
+    void RemoveTriggerListeners()
+    {
+        RemoveTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
+        RemoveTriggerListener(EventTriggerType.PointerExit, PointerExit);
     }
 
     void OnValidateCall()
@@ -89,6 +104,16 @@ public class UIButton : MonoBehaviour
         }
 
         OnHover(pointerHovered);
+    }
+
+    void PointerEnter(BaseEventData _data)
+    {
+        OnHover(true);
+    }
+
+    void PointerExit(BaseEventData _data)
+    {
+        OnHover(false);
     }
 
     public void OnHover(bool condition)
@@ -148,5 +173,24 @@ public class UIButton : MonoBehaviour
         }
 
         RefreshHoverScale();
+    }
+
+    private void AddTriggerListener(EventTriggerType type, UnityAction<BaseEventData> callback)
+    {
+        EventTrigger.Entry entry = eventTrigger.triggers.Find(e => e.eventID == type);
+
+        if (entry == null)
+        {
+            entry = new EventTrigger.Entry { eventID = type };
+            eventTrigger.triggers.Add(entry);
+        }
+
+        entry.callback.AddListener(callback);
+    }
+
+    private void RemoveTriggerListener(EventTriggerType type, UnityAction<BaseEventData> callback)
+    {
+        EventTrigger.Entry entry = eventTrigger.triggers.Find(e => e.eventID == type);
+        entry?.callback.RemoveListener(callback);
     }
 }

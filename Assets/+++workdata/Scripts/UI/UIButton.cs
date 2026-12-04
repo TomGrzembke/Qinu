@@ -63,7 +63,7 @@ public class UIButton : MonoBehaviour
             StopCoroutine(scaleRoutine);
         }
 
-        if(!gameObject.activeInHierarchy) return;
+        if (!gameObject.activeInHierarchy) return;
 
         scaleRoutine = StartCoroutine(ScaleAnim());
 
@@ -72,19 +72,19 @@ public class UIButton : MonoBehaviour
 
     IEnumerator ScaleAnim()
     {
-        float scaledTime = 0;
-        while (scaledTime < scaleTime)
+        float waitedTime = 0;
+        while (waitedTime < scaleTime)
         {
-            scaledTime += Time.deltaTime;
-            scaler.localScale = Vector3.Lerp(scaler.localScale, new Vector3(scaleOnClick, scaleOnClick), scaledTime / scaleTime);
+            waitedTime += Time.unscaledDeltaTime;
+            scaler.localScale = Vector3.Lerp(scaler.localScale, new Vector3(scaleOnClick, scaleOnClick), waitedTime / scaleTime);
             yield return null;
         }
 
-        scaledTime = 0;
-        while (scaledTime < scaleTime)
+        waitedTime = 0;
+        while (waitedTime < scaleTime)
         {
-            scaledTime += Time.deltaTime;
-            scaler.localScale = Vector3.Lerp(scaler.localScale, Vector3.one, scaledTime / scaleTime);
+            waitedTime += Time.unscaledDeltaTime;
+            scaler.localScale = Vector3.Lerp(scaler.localScale, Vector3.one, waitedTime / scaleTime);
             yield return null;
         }
 

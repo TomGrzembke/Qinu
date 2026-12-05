@@ -64,6 +64,7 @@ MonoBehaviour:
   scaler: {fileID: 0}
   textComponent: {fileID: 0}
   button: {fileID: 0}
+  eventTrigger: {fileID: 0}
 --- !u!222 &7934533578261309398
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -979,6 +980,7 @@ MonoBehaviour:
   scaler: {fileID: 0}
   textComponent: {fileID: 0}
   button: {fileID: 0}
+  eventTrigger: {fileID: 0}
 --- !u!222 &889418242926661387
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1217,6 +1219,7 @@ MonoBehaviour:
   scaler: {fileID: 0}
   textComponent: {fileID: 0}
   button: {fileID: 0}
+  eventTrigger: {fileID: 0}
 --- !u!222 &5840672577029235171
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1592,6 +1595,7 @@ MonoBehaviour:
   scaler: {fileID: 0}
   textComponent: {fileID: 0}
   button: {fileID: 0}
+  eventTrigger: {fileID: 0}
 --- !u!222 &5223737591739272094
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1866,6 +1870,7 @@ MonoBehaviour:
   scaler: {fileID: 0}
   textComponent: {fileID: 0}
   button: {fileID: 0}
+  eventTrigger: {fileID: 0}
 --- !u!222 &9074980284428528638
 CanvasRenderer:
   m_ObjectHideFlags: 0

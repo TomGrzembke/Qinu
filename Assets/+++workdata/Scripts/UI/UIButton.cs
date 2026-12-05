@@ -49,7 +49,10 @@ public class UIButton : MonoBehaviour
         pointerHovered = false;
         hoveredBoolLock.RemoveInstigator(this);
         RefreshHoverScale();
+    }
 
+    void OnDestroy()
+    {
         RemoveTriggerListeners();
     }
 

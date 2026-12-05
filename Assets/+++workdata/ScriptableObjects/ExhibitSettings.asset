@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: ExhibitSettings
   m_EditorClassIdentifier: Assembly-CSharp::ExhibitSettingsSO
   <ExhibitMode>k__BackingField: 0
-  <TimeUntilWarning>k__BackingField: 60
+  <TimeUntilWarning>k__BackingField: 75
   <TimeUntilReset>k__BackingField: 75

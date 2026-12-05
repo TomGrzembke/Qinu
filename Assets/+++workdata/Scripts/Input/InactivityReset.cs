@@ -45,6 +45,12 @@ public class InactivityReset : MonoBehaviour
 
         if (inactiveTime < exhibitSettingsSO.TimeUntilReset) return;
         if (!GameStateManager.Instance) return;
+        Reset();
+    }
+
+    void Reset()
+    {
+        if (!exhibitSettingsSO.ExhibitMode) return;
 
         resetTriggered = true;
         PlayerPrefs.DeleteAll();

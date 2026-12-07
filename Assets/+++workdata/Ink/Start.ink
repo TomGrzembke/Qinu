@@ -13,7 +13,7 @@ Welcome Qinu! #speaker: Anthony
  -> END
  
  == Abilities
-  ~Event ("GoalActive")
+  ~Event ("Blocker")
   ~Event ("ActivateAbilities")
  You will be able to use abilites. #speaker: Anthony
  Here's your first one! #speaker: Anthony

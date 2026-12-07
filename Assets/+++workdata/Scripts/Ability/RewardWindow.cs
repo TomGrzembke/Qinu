@@ -14,6 +14,8 @@ public class RewardWindow : MonoBehaviour
     [SerializeField] TextMeshProUGUI[] choiceButtonTexts;
     [SerializeField] Image[] choiceImages;
     [SerializeField] Image[] rarityImages;
+    [SerializeField] CanvasGroup[] rarityPanels;
+    [SerializeField] TextMeshProUGUI[] rarityTexts;
     [SerializeField] UIButton[] choiceButtonAnimation;
     [SerializeField] TextMeshProUGUI keySlotDescription;
     [SerializeField] RectTransform skipButton;
@@ -21,7 +23,7 @@ public class RewardWindow : MonoBehaviour
     [SerializeField] float fadeTime = 2;
     [SerializeField] List<GameObject> possibleRewards;
     [SerializeField] AbilityExchange abilityExchange;
-    [field: SerializeField] public bool InAbilityExchange { get; private set; } 
+    [field: SerializeField] public bool InAbilityExchange { get; private set; }
     [field: SerializeField] public bool InAbilitySelect { get; private set; }
     [SerializeField] ToggleAnimationState blockerState;
 
@@ -253,6 +255,12 @@ public class RewardWindow : MonoBehaviour
         Color rarityColor = AbilitySlotManager.Instance.RaritySO.RarityColors[resultingRarityIndex];
         rarityColor.a = showRarity ? 1f : 0f;
         rarityImages[choiceIndex].color = rarityColor;
+
+        rarityPanels[choiceIndex].alpha = rarityColor.a;
+        var rarityColorFullAlpha = rarityColor;
+        rarityColorFullAlpha.a = 255f;
+        rarityTexts[choiceIndex].color = rarityColorFullAlpha;
+        rarityTexts[choiceIndex].text = AbilitySlotManager.Instance.RaritySO.RarityTexts[resultingRarityIndex];
     }
 
     public void SkipReward() => Close();
@@ -348,7 +356,7 @@ public class RewardWindow : MonoBehaviour
             yield return null;
             time += Time.unscaledDeltaTime;
         }
-        
+
         InAbilitySelect = false;
     }
 

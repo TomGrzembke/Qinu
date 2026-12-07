@@ -443,6 +443,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1528097207945336560, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
   m_PrefabInstance: {fileID: 2405039697391964354}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &83210069 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2881283051792856780, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 242544563}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &101437240 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4972176069704411525, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
@@ -659,6 +670,14 @@ PrefabInstance:
     - target: {fileID: 2239280143931799125, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: m_Name
       value: '[Button] Choice'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2554954286806831908, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.35949707
+      objectReference: {fileID: 0}
+    - target: {fileID: 2554954286806831908, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 7.1674805
       objectReference: {fileID: 0}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: scaleHover
@@ -1094,6 +1113,11 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 9026155591334266037, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
   m_PrefabInstance: {fileID: 2405039697391964354}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &397825962 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1172342267407269625, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 627196422}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &400214441
 GameObject:
   m_ObjectHideFlags: 0
@@ -1483,6 +1507,17 @@ Transform:
   - {fileID: 1679511312}
   m_Father: {fileID: 868472513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &556742229 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2881283051792856780, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 627196422}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &576591708
 GameObject:
   m_ObjectHideFlags: 0
@@ -1945,6 +1980,14 @@ PrefabInstance:
     - target: {fileID: 2239280143931799125, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: m_Name
       value: '[Button] Choice'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2554954286806831908, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.35949707
+      objectReference: {fileID: 0}
+    - target: {fileID: 2554954286806831908, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 7.1674805
       objectReference: {fileID: 0}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: scaleHover
@@ -4300,6 +4343,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5824789347529995988, guid: ad59ffea9a47deb4fa76b102b2ee854a, type: 3}
   m_PrefabInstance: {fileID: 1884003979}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &1311566118 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1172342267407269625, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 5436345793658181780}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1312156528
 GameObject:
   m_ObjectHideFlags: 0
@@ -6522,6 +6570,17 @@ Transform:
   - {fileID: 1594654428}
   m_Father: {fileID: 1408554295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1926046291 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2881283051792856780, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 5436345793658181780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1979328818 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2363570690712837976, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
@@ -6620,6 +6679,11 @@ MonoBehaviour:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8739234903750539149, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
   m_PrefabInstance: {fileID: 2405039697391964354}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &2002238247 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1172342267407269625, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 242544563}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2040321930
 PrefabInstance:
@@ -10106,6 +10170,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2554954286806831908, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.35949707
+      objectReference: {fileID: 0}
+    - target: {fileID: 2554954286806831908, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 7.1674805
+      objectReference: {fileID: 0}
+    - target: {fileID: 2881283051792856780, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2881283051792856780, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: scaleHover
       value: 0.83
@@ -10719,6 +10799,14 @@ MonoBehaviour:
   - {fileID: 9010000000000000004}
   - {fileID: 9010000000000000005}
   - {fileID: 9010000000000000006}
+  rarityPanels:
+  - {fileID: 1311566118}
+  - {fileID: 397825962}
+  - {fileID: 2002238247}
+  rarityTexts:
+  - {fileID: 1926046291}
+  - {fileID: 556742229}
+  - {fileID: 83210069}
   choiceButtonAnimation:
   - {fileID: 2610494664183184914}
   - {fileID: 627196429}

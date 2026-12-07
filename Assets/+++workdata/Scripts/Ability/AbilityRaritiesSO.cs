@@ -7,6 +7,7 @@ using UnityEngine;
 public class AbilityRaritiesSO : ScriptableObject
 {
     [field: SerializeField] public Color[] RarityColors { get; private set; }
+    [field: SerializeField] public string[] RarityTexts { get; private set; } 
     [field: Header("Reward Chances")]
     [field: Tooltip("Relative chance for each offered rarity: index 0 is grey, 1 blue, 2 purple, and 3 pink. Values are weights and do not need to total 100.")]
     [field: SerializeField] public float[] RewardRarityWeights { get; private set; } = new float[] { 55f, 30f, 12f, 3f };

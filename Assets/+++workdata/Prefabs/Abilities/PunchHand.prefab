@@ -274,7 +274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   triggerTag: Puk
   secondTrigger: NPC
-  strength: 100
+  strength: 50
   forceMode: 1
 --- !u!60 &402502515426282300
 PolygonCollider2D:

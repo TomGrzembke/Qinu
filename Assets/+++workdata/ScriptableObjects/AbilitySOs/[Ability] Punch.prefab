@@ -1,5 +1,160 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &902250758757581005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3177867538341368855}
+  m_Layer: 0
+  m_Name: HandTwo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3177867538341368855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902250758757581005}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 50, y: -50, z: 90}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5468918908912494299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2521790262160229628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7229481916069888698}
+  m_Layer: 0
+  m_Name: HandFive
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7229481916069888698
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2521790262160229628}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 32.7, y: 31.5, z: 90}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5468918908912494299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4698714207167962030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5753392474393618361}
+  m_Layer: 0
+  m_Name: HandThree
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5753392474393618361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698714207167962030}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -37.5, y: -53.1, z: 90}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5468918908912494299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7566936222902259778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5388856916045687007}
+  m_Layer: 0
+  m_Name: HandFour
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5388856916045687007
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566936222902259778}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -42.8, y: 33.6, z: 90}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5468918908912494299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7641252260468049049
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2548250053937377661}
+  m_Layer: 0
+  m_Name: HandOne
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2548250053937377661
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7641252260468049049}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 90}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5468918908912494299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &8062961282074160858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54,12 +209,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2594324437627521025, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2548250053937377661}
+    - targetCorrespondingSourceObject: {fileID: 2594324437627521025, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3177867538341368855}
+    - targetCorrespondingSourceObject: {fileID: 2594324437627521025, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5753392474393618361}
+    - targetCorrespondingSourceObject: {fileID: 2594324437627521025, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5388856916045687007}
+    - targetCorrespondingSourceObject: {fileID: 2594324437627521025, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7229481916069888698}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1808987488691653950, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1842807460526292509}
   m_SourcePrefab: {fileID: 100100000, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+--- !u!4 &5468918908912494299 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2594324437627521025, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
+  m_PrefabInstance: {fileID: 8062961282074160858}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8574770232140604388 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1808987488691653950, guid: 359cdf45cfcbaf3438ae6aaf66ac499c, type: 3}
@@ -78,8 +253,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cooldownPerRarity:
-  - 8.2
   - 6
+  - 5.6
   - 5.1
   - 3.7
   abilitySO: {fileID: 11400000, guid: ae368d90d28215c41b62986f4729aeed, type: 2}
@@ -89,3 +264,11 @@ MonoBehaviour:
   - 0.3
   - 0.22
   - 0.11
+  handsPerRarity: 01000000020000000300000005000000
+  handPositions:
+  - {fileID: 2548250053937377661}
+  - {fileID: 3177867538341368855}
+  - {fileID: 5753392474393618361}
+  - {fileID: 5388856916045687007}
+  - {fileID: 7229481916069888698}
+  handDelayDivider: 18

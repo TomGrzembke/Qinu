@@ -1,13 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Punch : Ability
 {
     [SerializeField] GameObject punchPrefab;
     [SerializeField] float[] timePerRarity;
+    [SerializeField] int[] handsPerRarity;
+    [SerializeField] Transform[] handPositions;
+    [SerializeField] float handDelayDivider = 15;
 
-
-    PunchController punchController;
-    GameObject punch;
+    List<PunchController> punchController = new();
+    List<GameObject> punches = new();
     AbilitySlotManager SlotManager => AbilitySlotManager.Instance;
 
     protected override void OnInitializedInternal()
@@ -23,50 +26,66 @@ public class Punch : Ability
 
     void PunchStart()
     {
-        punch = Instantiate(punchPrefab, transform.position, Quaternion.identity);
+        punches.Clear();
+        punchController.Clear();
 
         var sizeUp = SlotManager.GetComponentInChildren<SizeUp>();
-        
-        if (sizeUp != null && sizeUp.IsSizeUpActive)
-        {
-            punch.transform.localScale *= sizeUp.GetCurrentSize();
-        }
-
-        // punch.transform.parent = SlotManager.PlayerObj.transform;
-        punchController = punch.GetComponentInChildren<PunchController>();
-        punchController.OnAttackFinished += PunchFinished;
-
         var time = timePerRarity[EvaluateRaritySizing(timePerRarity.Length)];
 
-        punchController.SetAttackWindupTime(time);
-        punchController.SetAttackWindupTime(time);
-        punchController.SetPercentAlphaWindupAttackLock(time);
+        for (int i = 0; i < handsPerRarity[EvaluateRaritySizing(handsPerRarity.Length)]; i++)
+        {
+            punches.Add(null);
+            punchController.Add(null);
+
+            var newPosition = handPositions[i].position;
+
+            punches[i] = Instantiate(punchPrefab, newPosition , Quaternion.identity);
+
+            if (sizeUp != null && sizeUp.IsSizeUpActive)
+            {
+                punches[i].transform.localScale *= sizeUp.GetCurrentSize();
+            }
+
+            punchController[i] = punches[i].GetComponentInChildren<PunchController>();
+            punchController[i].SetIndex(i);
+            punchController[i].OnAttackFinishedIndex += PunchFinished;
+
+            var punchDelay = i / handDelayDivider;
+            punchController[i].SetAttackWindupTime(time + punchDelay);
+            punchController[i].SetPercentAlphaWindupAttackLock(time);
+        }
+
     }
 
-    void PunchFinished()
+    void PunchFinished(int index)
     {
-        punchController.OnAttackFinished -= PunchFinished;
-        if (punch != null)
+        punchController[index].OnAttackFinishedIndex -= PunchFinished;
+
+        if (punches != null)
         {
-            Destroy(punch);
+            Destroy(punches[index]);
         }
     }
 
     protected override void CleanupInternal()
     {
-        if (punchController != null)
+        for (int i = 0; i < punchController.Count; i++)
         {
-            punchController.Stop();
-            punchController.OnAttackFinished -= PunchFinished;
+            if(punchController[i] == null) return;
 
-            punchController = null;
-            punch = null;
+            punchController[i].Stop();
+            punchController[i].OnAttackFinishedIndex -= PunchFinished;
+
+            punchController[i] = null;
         }
 
-        if (punch != null)
+        foreach (var punch in punches)
         {
             Destroy(punch);
         }
+
+        punches.Clear();
+        punchController.Clear();
 
         Clear();
     }

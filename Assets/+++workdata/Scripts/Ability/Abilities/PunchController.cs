@@ -25,6 +25,9 @@ public class PunchController : MonoBehaviour
     Coroutine cooldownCoroutine;
 
     public event Action OnAttackFinished;
+    public event Action<int> OnAttackFinishedIndex;
+
+    int index;
 
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -93,6 +96,8 @@ public class PunchController : MonoBehaviour
         }
 
         OnAttackFinished?.Invoke();
+        OnAttackFinishedIndex?.Invoke(index);
+
         cooldownCoroutine = StartCoroutine(Cooldown());
         attackCoroutine = null;
     }
@@ -162,5 +167,10 @@ public class PunchController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.DrawLine(handGFX.position, handTarget.transform.position);
+    }
+
+    public void SetIndex(int newIndex)
+    {
+        index = newIndex;
     }
 }

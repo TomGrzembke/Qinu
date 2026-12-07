@@ -210,7 +210,7 @@ public class InputManager : MonoBehaviour
         return leftClickPressed;
     }
 
-    public bool GetUsedMouse()
+    public bool GetUsedTouch()
     {
         return usedTouch;
     }

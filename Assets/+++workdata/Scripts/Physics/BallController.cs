@@ -43,7 +43,7 @@ public class BallController : RBGetter
 
     public void TryKnock()
     {
-        if (rb.linearVelocity == Vector2.zero && maxSpeed > 0.1f)
+        if (rb.linearVelocity == Vector2.zero && maxSpeed > 1f)
         {
             rb.linearVelocity = transform.up;
         }

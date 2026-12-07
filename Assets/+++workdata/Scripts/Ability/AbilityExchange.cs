@@ -10,6 +10,8 @@ public class AbilityExchange : MonoBehaviour
     public event Action<int> OnSlotSelected;
     PlayerInputActions inputActions;
 
+    [SerializeField] bool acceptInput;
+
     void Awake()
     {
         inputActions = new();
@@ -39,6 +41,8 @@ public class AbilityExchange : MonoBehaviour
 
     bool IsBlocked()
     {
+        if(!acceptInput) return true;
+
         PointerEventData eventDataCurrentPosition = new(EventSystem.current)
         {
             position = Mouse.current != null ? Mouse.current.position.ReadValue() : Touchscreen.current.primaryTouch.position.ReadValue()

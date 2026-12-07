@@ -27,6 +27,11 @@ public class AbilitySlot : MonoBehaviour
     [SerializeField] GameObject numberObject;
     [SerializeField] ParticleSystem lostVFX;
 
+    [SerializeField] GameObject highlightArrow;
+    [SerializeField] Image highlightArrowImage;
+    [SerializeField] Color unhighlightedColor;
+    [SerializeField] Color highlightedColor;
+
     public bool Occupied { get; private set; }
     Animator anim;
     float lastExecutedTime;
@@ -41,7 +46,7 @@ public class AbilitySlot : MonoBehaviour
 
     public void ResetCooldown()
     {
-        if (CurrentAbility == null) return; 
+        if (CurrentAbility == null) return;
 
         CurrentAbility.ResetCooldown();
     }
@@ -197,7 +202,7 @@ public class AbilitySlot : MonoBehaviour
     {
         if (!blockedByUI && !blockedByText) return false;
 
-        if(blockedByAbilitySelect && RewardWindow.Instance.InAbilitySelect) return true;
+        if (blockedByAbilitySelect && RewardWindow.Instance && RewardWindow.Instance.InAbilitySelect) return true;
 
         if (blockSkipTrigger && !DialogueController.Instance.GetIsTyping())
         {
@@ -245,5 +250,22 @@ public class AbilitySlot : MonoBehaviour
         if (CurrentAbility == null) return -1;
 
         return CurrentAbility.GetCurrentRarity();
+    }
+
+    public void ActivateHighlightArrow(bool condition)
+    {
+        highlightArrow.SetActive(condition);
+    }
+
+    public void SetHighlighted(bool condition)
+    {
+        if (condition)
+        {
+            highlightArrowImage.color = highlightedColor;
+        }
+        else
+        {
+            highlightArrowImage.color = unhighlightedColor;
+        }
     }
 }

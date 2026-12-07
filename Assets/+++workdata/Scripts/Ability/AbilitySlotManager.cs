@@ -48,6 +48,8 @@ public class AbilitySlotManager : MonoBehaviour
 
             ExchangeAbility(AbilitySlots[i].CurrentAbilityPrefab, i);
         }
+
+        ActivateHighlightArrows(false);
     }
 
     public void ActivateSlot(int slotIndex, bool performed = true)
@@ -287,5 +289,13 @@ public class AbilitySlotManager : MonoBehaviour
         }
 
         return -1;
+    }
+
+    public void ActivateHighlightArrows(bool condition)
+    {
+        foreach (var slot in AbilitySlots)
+        {
+            slot.ActivateHighlightArrow(condition);
+        }
     }
 }

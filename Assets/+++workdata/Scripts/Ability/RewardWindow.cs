@@ -14,6 +14,7 @@ public class RewardWindow : MonoBehaviour
     [SerializeField] TextMeshProUGUI[] choiceButtonTexts;
     [SerializeField] Image[] choiceImages;
     [SerializeField] Image[] rarityImages;
+    [SerializeField] GameObject[] pickedArrows;
     [SerializeField] CanvasGroup[] rarityPanels;
     [SerializeField] TextMeshProUGUI[] rarityTexts;
     [SerializeField] UIButton[] choiceButtonAnimation;
@@ -185,6 +186,12 @@ public class RewardWindow : MonoBehaviour
             StopChoicePressedAnimation();
             choiceButtonAnimation[buttonID].SetPressed(gameObject, true);
 
+            AbilitySlotManager.Instance.ActivateHighlightArrows(true);
+
+            DeactivatePickedArrows();
+            pickedArrows[buttonID].SetActive(true);
+
+
             if (!AbilitySlotManager.Instance.CheckIfSlotAvailable())
             {
                 AbilitySlotManager.Instance.SetSelectable(true);
@@ -194,6 +201,14 @@ public class RewardWindow : MonoBehaviour
         }
 
         ReceiveReward(buttonID);
+    }
+
+    void DeactivatePickedArrows()
+    {
+        foreach (var item in pickedArrows)
+        {
+            item.SetActive(false);
+        }
     }
 
     void ReceiveReward(int buttonID)
@@ -233,6 +248,8 @@ public class RewardWindow : MonoBehaviour
 
             UpdateRarityImage(i, hasAbility);
         }
+
+        DeactivatePickedArrows();
     }
 
     void RollRewardRarities()
@@ -286,6 +303,7 @@ public class RewardWindow : MonoBehaviour
         blockerState.Toggle(false);
 
         AbilitySlotManager.Instance.SetSelectable(false);
+        AbilitySlotManager.Instance.ActivateHighlightArrows(false);
 
         StopChoicePressedAnimation();
 
@@ -299,7 +317,11 @@ public class RewardWindow : MonoBehaviour
 
     void CancelPendingExchange()
     {
-        abilityExchange.enabled = false;
+        if (abilityExchange != null)
+        {
+            abilityExchange.enabled = false;
+        }
+        
         InAbilityExchange = false;
         abilityExchange.OnSlotSelected -= SelectedSlot;
         rewardSelected = null;
@@ -325,6 +347,7 @@ public class RewardWindow : MonoBehaviour
 
         essentialUI.SetActive(true);
         rewardWindow.SetActive(true);
+        AbilitySlotManager.Instance.ActivateHighlightArrows(false);
 
         rewardWindowCanvasGroup.alpha = 0;
 
@@ -373,5 +396,6 @@ public class RewardWindow : MonoBehaviour
         ExchangeReward(rewardSelected, i);
         rewardSelected = null;
         rewardSelectedRarity = 0;
+        AbilitySlotManager.Instance.ActivateHighlightArrows(false);
     }
 }

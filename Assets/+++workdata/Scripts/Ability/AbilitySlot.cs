@@ -167,6 +167,12 @@ public class AbilitySlot : MonoBehaviour
         CurrentAbility.EnterAbility(abilityImage, abilityBGImages, numberObject, anim);
     }
 
+    public void ExecuteButton(bool performed)
+    {
+        if(!InputManager.Instance.GetUsedTouch()) return;
+        Execute();
+    }
+
     public void Execute(bool performed = true)
     {
         if (performed == false)
@@ -202,7 +208,9 @@ public class AbilitySlot : MonoBehaviour
     {
         if (!blockedByUI && !blockedByText) return false;
 
-        if (blockedByAbilitySelect && RewardWindow.Instance && RewardWindow.Instance.InAbilitySelect) return true;
+        var hasRewardWindow = RewardWindow.Instance;
+        if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilitySelect) return true;
+        if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilityExchange) return true;
 
         if (blockSkipTrigger && !DialogueController.Instance.GetIsTyping())
         {
@@ -256,7 +264,7 @@ public class AbilitySlot : MonoBehaviour
     {
         highlightArrow.SetActive(condition);
 
-        if (Occupied)
+        if (Occupied && CurrentAbility.IsActive)
         {
             numberObject.SetActive(!condition);
         }

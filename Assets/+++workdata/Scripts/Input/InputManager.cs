@@ -210,6 +210,10 @@ public class InputManager : MonoBehaviour
         return leftClickPressed;
     }
 
+    public bool GetUsedMouse()
+    {
+        return usedTouch;
+    }
 
     public Vector2 GetMouseDelta()
     {

@@ -1875,47 +1875,47 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 6
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8607093591998640203}
+      objectReference: {fileID: 619987292}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 619987292}
+      objectReference: {fileID: 8607093591998640203}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SelectedSlot
+      value: ExecuteButton
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: Execute
+      value: SelectedSlot
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RewardWindow, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: AbilitySlot, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: RewardWindow, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
@@ -1931,11 +1931,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: blockedByUI
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: blockedByText
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: currentAbilityPrefab
@@ -3452,6 +3452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94f9666a484f2ad4c849fc8c835dce04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityExchange
+  acceptInput: 0
 --- !u!224 &1061606969
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5557,47 +5558,47 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 6
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8607093591998640203}
+      objectReference: {fileID: 1562880565}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1562880565}
+      objectReference: {fileID: 8607093591998640203}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SelectedSlot
+      value: ExecuteButton
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: Execute
+      value: SelectedSlot
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: RewardWindow, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: AbilitySlot, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: RewardWindow, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
@@ -5613,11 +5614,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: blockedByUI
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: blockedByText
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: currentAbilityPrefab
@@ -9941,11 +9942,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 6
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -9954,11 +9955,11 @@ PrefabInstance:
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 8607093591998640203}
+      objectReference: {fileID: 8787681788430232188}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 8787681788430232188}
+      objectReference: {fileID: 8607093591998640203}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
@@ -9973,11 +9974,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: SelectedSlot
+      value: ExecuteButton
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: Execute
+      value: SelectedSlot
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -9985,11 +9986,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: RewardWindow, Assembly-CSharp
+      value: AbilitySlot, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: AbilitySlot, Assembly-CSharp
+      value: RewardWindow, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument

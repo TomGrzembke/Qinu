@@ -23,7 +23,7 @@ public class Punch : Ability
 
     void PunchStart()
     {
-        punch = Instantiate(punchPrefab, SlotManager.PlayerObj.position, Quaternion.identity);
+        punch = Instantiate(punchPrefab, transform.position, Quaternion.identity);
 
         var sizeUp = SlotManager.GetComponentInChildren<SizeUp>();
         

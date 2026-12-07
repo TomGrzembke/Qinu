@@ -255,6 +255,11 @@ public class AbilitySlot : MonoBehaviour
     public void ActivateHighlightArrow(bool condition)
     {
         highlightArrow.SetActive(condition);
+
+        if (Occupied)
+        {
+            numberObject.SetActive(!condition);
+        }
     }
 
     public void SetHighlighted(bool condition)

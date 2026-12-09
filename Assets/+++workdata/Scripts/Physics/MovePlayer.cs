@@ -36,6 +36,7 @@ public class MovePlayer : RBGetter
     CharSOHolder charSOHolder;
 
     Vector2 virtualMouseOffset;
+    Vector2 currentVirtualCursorPosition;
     Vector2 currentMoveDirection;
     bool isReturningFromDash;
 
@@ -51,7 +52,7 @@ public class MovePlayer : RBGetter
     [SerializeField, Range(0f, 1f)] float maxCachedDirectionPercentage = 0.4f;
 
     Camera cam;
-    public Vector2 DashAimPosition => GetVirtualMousePosition();
+    public Vector2 DashAimPosition => currentVirtualCursorPosition;
 
     Camera GetCam()
     {
@@ -102,7 +103,7 @@ public class MovePlayer : RBGetter
     {
         if (inputDisabled) return ResetMoveDirection();
 
-        Vector2 rawDirection = GetRawDirection(GetVirtualMousePosition());
+        Vector2 rawDirection = GetRawDirection(currentVirtualCursorPosition);
         float cursorDistance = rawDirection.magnitude;
 
         bool isInsideStoppingDistance = rawDirection.sqrMagnitude <= RigidSettings.StoppingDistance * RigidSettings.StoppingDistance;
@@ -153,7 +154,7 @@ public class MovePlayer : RBGetter
 
     float GetMouseDistancePercentage()
     {
-        float distance = Vector2.Distance(transform.position, GetVirtualMousePosition());
+        float distance = Vector2.Distance(transform.position, currentVirtualCursorPosition);
         float distanceAlpha = Mathf.Clamp01(distance / RigidSettings.MaxSpeedDistance);
         return RigidSettings.MoveCurve.Evaluate(distanceAlpha);
     }
@@ -161,6 +162,8 @@ public class MovePlayer : RBGetter
     void FixedUpdate()
     {
         if (dashController.IsDashing) return;
+
+        currentVirtualCursorPosition = GetVirtualMousePosition();
 
         RemoveExpiredCollisionNormals();
         ResetVirtualCursorOffsetWhenVisible();
@@ -195,7 +198,7 @@ public class MovePlayer : RBGetter
     {
         if (virtualMouseDebug == null) return;
 
-        virtualMouseDebug.position = GetVirtualMousePosition();
+        virtualMouseDebug.position = currentVirtualCursorPosition;
     }
 
     void UpdateVelocity(Vector2 moveDirection)
@@ -257,13 +260,12 @@ public class MovePlayer : RBGetter
         if (cursorDistance <= 0f) return;
 
         Vector2 playerPosition = transform.position.RemoveZ();
-        Vector2 virtualCursorPosition = GetVirtualMousePosition();
-        Vector2 playerToCursor = virtualCursorPosition - playerPosition;
+        Vector2 playerToCursor = currentVirtualCursorPosition - playerPosition;
 
         if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
 
         Vector2 constrainedCursorPosition = playerPosition + playerToCursor.normalized * cursorDistance;
-        virtualMouseOffset += constrainedCursorPosition - virtualCursorPosition;
+        virtualMouseOffset += constrainedCursorPosition - currentVirtualCursorPosition;
     }
 
     void CalculateMaxSpeed()
@@ -438,7 +440,7 @@ public class MovePlayer : RBGetter
 
     void UpdateDashReturnTarget()
     {
-        bool reachedDashReturnPosition = Vector2.Distance(transform.position, GetVirtualMousePosition()) <= RigidSettings.StoppingDistance;
+        bool reachedDashReturnPosition = Vector2.Distance(transform.position, currentVirtualCursorPosition) <= RigidSettings.StoppingDistance;
         if (!reachedDashReturnPosition) return;
 
         isReturningFromDash = false;

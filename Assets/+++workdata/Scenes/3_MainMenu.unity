@@ -6115,6 +6115,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5564904126451717224, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_text
+      value: Indietreff Version!!
+      objectReference: {fileID: 0}
     - target: {fileID: 6045920462766924455, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_Pivot.x
       value: 0

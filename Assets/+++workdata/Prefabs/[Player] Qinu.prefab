@@ -5202,11 +5202,8 @@ MonoBehaviour:
   collisionNormalRetentionTime: 0.03
   movementCollider: {fileID: 7119062691497510257}
   movementCastSkin: 0.05
-  extraColliderEnableSpeedRatio: 0.85
-  extraColliderDisableSpeedRatio: 0.7
   cachedDirectionAmount: 5
   maxCachedDirectionPercentage: 0.4
-  extraBallCollider: {fileID: 3787696829200937629}
 --- !u!114 &7706057311981543002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5900,6 +5897,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8529580204667585619}
+  - component: {fileID: 6042936973529902927}
   - component: {fileID: 1948159716008125159}
   - component: {fileID: 1257575267158673579}
   - component: {fileID: 3787696829200937629}
@@ -5925,6 +5923,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800807559234233458}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6042936973529902927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7434139723428961960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9170b63d0c8e22345a29145f7dbcdf1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtraCollider
+  extraBallCollider: {fileID: 3787696829200937629}
+  charSOHolder: {fileID: 7313825319390368262}
+  rb: {fileID: 6498385389996183294}
+  extraColliderEnableSpeedRatio: 0.85
+  extraColliderDisableSpeedRatio: 0.7
 --- !u!251 &1948159716008125159
 PlatformEffector2D:
   m_ObjectHideFlags: 0

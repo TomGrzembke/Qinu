@@ -27,10 +27,6 @@ public class MovePlayer : RBGetter
     [SerializeField] Collider2D movementCollider;
     [SerializeField, Min(0f)] float movementCastSkin = 0.05f;
 
-    [Header("High-speed puck collider")]
-    [SerializeField, Range(0f, 1f)] float extraColliderEnableSpeedRatio = 0.85f;
-    [SerializeField, Range(0f, 1f)] float extraColliderDisableSpeedRatio = 0.7f;
-
     PlayerCharSO CharSO => (PlayerCharSO)charSOHolder.CharSO;
     PlayerCharSettings PlayerSettings => CharSO.CharSettings;
     PlayerRigidSettings RigidSettings => PlayerSettings.CharRigidSettings;
@@ -54,8 +50,6 @@ public class MovePlayer : RBGetter
 
     [SerializeField] int cachedDirectionAmount = 5;
     [SerializeField, Range(0f, 1f)] float maxCachedDirectionPercentage = 0.4f;
-
-    [SerializeField] private Collider2D extraBallCollider;
 
     Camera cam;
     public Vector2 DashAimPosition => GetVirtualMousePosition();
@@ -110,7 +104,6 @@ public class MovePlayer : RBGetter
         cachedDirectionAmount = Mathf.Max(1, cachedDirectionAmount);
         collisionNormalRetentionTime = Mathf.Max(0f, collisionNormalRetentionTime);
         movementCastSkin = Mathf.Max(0f, movementCastSkin);
-        extraColliderDisableSpeedRatio = Mathf.Min(extraColliderDisableSpeedRatio, extraColliderEnableSpeedRatio);
     }
 
     Vector2 SampleMoveDirection()
@@ -204,7 +197,6 @@ public class MovePlayer : RBGetter
         UpdateVelocity(currentMoveDirection);
 
         ClampVelocity();
-        UpdateExtraBallCollider();
     }
 
     void VirtualCursorDebug()
@@ -254,27 +246,16 @@ public class MovePlayer : RBGetter
         return directionAlignment < 0.99f;
     }
 
-    void UpdateExtraBallCollider()
-    {
-        if (!extraBallCollider) return;
-
-        float speedRatio = RigidSettings.MaxSpeed <= Mathf.Epsilon ? 0f : rb.linearVelocity.magnitude / RigidSettings.MaxSpeed;
-
-        if (!extraBallCollider.enabled && speedRatio >= extraColliderEnableSpeedRatio)
-        {
-            extraBallCollider.enabled = true;
-        }
-        else if (extraBallCollider.enabled && speedRatio <= extraColliderDisableSpeedRatio)
-        {
-            extraBallCollider.enabled = false;
-        }
-    }
-
     void ResetVirtualCursorOffsetWhenVisible()
     {
         if (virtualMouseOffset == Vector2.zero) return;
         if (Cursor.lockState == CursorLockMode.Locked) return;
 
+        ResetVirtualCursorOffset();
+    }
+
+    public void ResetVirtualCursorOffset()
+    {
         virtualMouseOffset = Vector2.zero;
     }
 

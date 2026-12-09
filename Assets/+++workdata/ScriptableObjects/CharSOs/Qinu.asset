@@ -16,6 +16,7 @@ MonoBehaviour:
   <charAestheticSettings>k__BackingField:
     <PrimaryColor>k__BackingField: {r: 0.19215688, g: 0.54901963, b: 0.18823531, a: 1}
     <Music>k__BackingField: {fileID: 8300000, guid: 80de8c08e31d1354eab5336ed14fa03c, type: 3}
+    <MusicBlendTime>k__BackingField: -1
   <DashSettings>k__BackingField:
     <Enabled>k__BackingField: 1
     <Force>k__BackingField: 64
@@ -34,6 +35,15 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
+        time: 0.93398917
+        value: 0.9272614
+        inSlope: 0.17243811
+        outSlope: 0.17243811
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
         time: 1
         value: 1
         inSlope: 0.1744609
@@ -51,7 +61,7 @@ MonoBehaviour:
     <PostDashMoveSpeedDuration>k__BackingField: 0.6
   <CharSettings>k__BackingField:
     <CharRigidSettings>k__BackingField:
-      <MaxSpeed>k__BackingField: 60
+      <MaxSpeed>k__BackingField: 66
       <StoppingDistance>k__BackingField: 0.1
       <Acceleration>k__BackingField: 5000
       <TurningResponse>k__BackingField: 3000
@@ -73,8 +83,26 @@ MonoBehaviour:
         - serializedVersion: 3
           time: 0.36713693
           value: 0.37525463
-          inSlope: 1.004642
-          outSlope: 1.004642
+          inSlope: 1.0049489
+          outSlope: 1.0049489
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.85705554
+          value: 0.8591898
+          inSlope: 0.7999449
+          outSlope: 0.7999449
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.97368926
+          value: 0.9305816
+          inSlope: 1.6252534
+          outSlope: 1.6252534
           tangentMode: 34
           weightedMode: 0
           inWeight: 0.33333334
@@ -82,8 +110,8 @@ MonoBehaviour:
         - serializedVersion: 3
           time: 1
           value: 1
-          inSlope: 0.9871731
-          outSlope: 0.9871731
+          inSlope: 2.6384041
+          outSlope: 2.6384041
           tangentMode: 34
           weightedMode: 0
           inWeight: 0.33333334

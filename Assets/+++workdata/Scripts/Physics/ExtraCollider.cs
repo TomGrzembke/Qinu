@@ -27,8 +27,8 @@ public class ExtraCollider : MonoBehaviour
     void UpdateExtraBallCollider()
     {
         if (!extraBallCollider) return;
-        var colliderEnabled = extraBallCollider.enabled;
 
+        var colliderEnabled = extraBallCollider.enabled;
         float speedRatio = RigidSettings.MaxSpeed <= Mathf.Epsilon ? 0f : rb.linearVelocity.magnitude / RigidSettings.MaxSpeed;
 
         if (!colliderEnabled && speedRatio >= extraColliderEnableSpeedRatio)

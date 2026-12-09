@@ -21,7 +21,6 @@ public class MovePlayer : RBGetter
     const float PREVIOUS_PHYSICS_STEP = 0.02f;
     const int MOVEMENT_CAST_HIT_CAPACITY = 8;
 
-    [SerializeField] bool disableInputRightclick;
     [SerializeField] Transform virtualMouseDebug;
     [SerializeField, Min(0f)] float collisionNormalRetentionTime = 0.03f;
     [SerializeField] Collider2D movementCollider;
@@ -67,16 +66,14 @@ public class MovePlayer : RBGetter
         dashController = GetComponent<DashController>();
         currentMaxSpeed = RigidSettings.MaxSpeed;
         ConfigureMovementCastFilter();
-
-        if (disableInputRightclick)
-        {
-            InputManager.Instance.SubscribeTo(DisableInput, InputManager.Instance.RightClickAction);
-        }
     }
 
     void OnEnable()
     {
-        dashController.DashStarted += OnDashStarted;
+        if (dashController)
+        {
+            dashController.DashStarted += OnDashStarted;
+        }
     }
 
     void OnDisable()
@@ -84,11 +81,6 @@ public class MovePlayer : RBGetter
         if (dashController)
         {
             dashController.DashStarted -= OnDashStarted;
-        }
-
-        if (disableInputRightclick)
-        {
-            InputManager.Instance.DesubscribeTo(DisableInput, InputManager.Instance.RightClickAction);
         }
 
         solidCollisionNormals.Clear();
@@ -153,13 +145,13 @@ public class MovePlayer : RBGetter
         if (weightedDirection.sqrMagnitude <= Mathf.Epsilon) return currentDirection;
 
         Vector2 averageDirection = (weightedDirection / totalWeight).normalized;
-        float historicalInfluence = Mathf.Min(GetMouseDistanceAlpha(), maxCachedDirectionPercentage);
+        float historicalInfluence = Mathf.Min(GetMouseDistancePercentage(), maxCachedDirectionPercentage);
         Vector2 smoothedDirection = Vector2.Lerp(currentDirection, averageDirection, historicalInfluence);
 
         return smoothedDirection.normalized;
     }
 
-    float GetMouseDistanceAlpha()
+    float GetMouseDistancePercentage()
     {
         float distance = Vector2.Distance(transform.position, GetVirtualMousePosition());
         float distanceAlpha = Mathf.Clamp01(distance / RigidSettings.MaxSpeedDistance);
@@ -276,7 +268,7 @@ public class MovePlayer : RBGetter
 
     void CalculateMaxSpeed()
     {
-        float configuredMoveSpeed = Mathf.Lerp(RigidSettings.MinSpeed, RigidSettings.MaxSpeed, GetMouseDistanceAlpha());
+        float configuredMoveSpeed = Mathf.Lerp(RigidSettings.MinSpeed, RigidSettings.MaxSpeed, GetMouseDistancePercentage());
         currentMaxSpeed = configuredMoveSpeed * dashController.MoveSpeedMultiplier;
     }
 
@@ -337,7 +329,7 @@ public class MovePlayer : RBGetter
         movementCastConstraints.Clear();
 
         if (!movementCollider) return;
-        if (moveDirection.sqrMagnitude <= Mathf.Epsilon) return;
+        if (IsVectorNearZero(moveDirection)) return;
 
         Vector2 castDirection = moveDirection.normalized;
         float projectedSpeed = Mathf.Max(rb.linearVelocity.magnitude, currentMaxSpeed);
@@ -350,12 +342,17 @@ public class MovePlayer : RBGetter
 
             if (!castHit.collider) continue;
             if (castHit.collider.CompareTag("Puk")) continue;
-            if (castHit.normal.sqrMagnitude <= Mathf.Epsilon) continue;
+            if (IsVectorNearZero(castHit.normal)) continue;
 
             float availableDistance = Mathf.Max(0f, castHit.distance - movementCastSkin);
             float maximumInwardSpeed = availableDistance / Time.fixedDeltaTime;
             movementCastConstraints.Add(new MovementCastConstraint(castHit.normal, maximumInwardSpeed));
         }
+    }
+
+    bool IsVectorNearZero(Vector2 moveDirection)
+    {
+        return moveDirection.sqrMagnitude <= Mathf.Epsilon;
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -387,7 +384,7 @@ public class MovePlayer : RBGetter
             combinedNormal += collision.GetContact(i).normal;
         }
 
-        if (combinedNormal.sqrMagnitude <= Mathf.Epsilon) return;
+        if (IsVectorNearZero(combinedNormal)) return;
 
         solidCollisionNormals[collision.collider] = combinedNormal.normalized;
         collisionNormalExpiryTimes[collision.collider] = float.PositiveInfinity;
@@ -402,10 +399,9 @@ public class MovePlayer : RBGetter
             bool colliderWasDestroyed = !collisionNormalExpiry.Key;
             bool retentionExpired = Time.fixedTime >= collisionNormalExpiry.Value;
 
-            if (colliderWasDestroyed || retentionExpired)
-            {
-                expiredCollisionNormals.Add(collisionNormalExpiry.Key);
-            }
+            if (!colliderWasDestroyed && !retentionExpired) continue;
+
+            expiredCollisionNormals.Add(collisionNormalExpiry.Key);
         }
 
         foreach (Collider2D expiredCollider in expiredCollisionNormals)
@@ -443,10 +439,9 @@ public class MovePlayer : RBGetter
     void UpdateDashReturnTarget()
     {
         bool reachedDashReturnPosition = Vector2.Distance(transform.position, GetVirtualMousePosition()) <= RigidSettings.StoppingDistance;
-        if (reachedDashReturnPosition)
-        {
-            isReturningFromDash = false;
-        }
+        if (!reachedDashReturnPosition) return;
+
+        isReturningFromDash = false;
     }
 
     void DisableInput(InputAction.CallbackContext ctx)

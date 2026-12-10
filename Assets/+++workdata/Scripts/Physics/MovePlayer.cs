@@ -53,6 +53,7 @@ public class MovePlayer : RBGetter
 
     Camera cam;
     public Vector2 DashAimPosition => currentVirtualCursorPosition;
+    bool IsAtWall => solidCollisionNormals.Count > 0;
 
     Camera GetCam()
     {
@@ -203,7 +204,7 @@ public class MovePlayer : RBGetter
 
     void UpdateVelocity(Vector2 moveDirection)
     {
-        Vector2 currentVelocity = RemoveBlockedMovement(rb.linearVelocity);
+        Vector2 currentVelocity = rb.linearVelocity;
         Vector2 desiredVelocity = GetDesiredVelocity(moveDirection);
 
         if (desiredVelocity == Vector2.zero)
@@ -230,7 +231,7 @@ public class MovePlayer : RBGetter
         if (moveDirection.sqrMagnitude <= Mathf.Epsilon) return Vector2.zero;
 
         Vector2 desiredVelocity = moveDirection.normalized * currentMaxSpeed;
-        return RemoveBlockedMovement(desiredVelocity);
+        return desiredVelocity;
     }
 
     bool IsChangingDirection(Vector2 currentVelocity, Vector2 desiredVelocity)
@@ -262,57 +263,22 @@ public class MovePlayer : RBGetter
         Vector2 playerPosition = transform.position.RemoveZ();
         Vector2 playerToCursor = currentVirtualCursorPosition - playerPosition;
 
+        if (IsAtWall )
+        {
+            cursorDistance = 0;
+        }
+
         if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
 
         Vector2 constrainedCursorPosition = playerPosition + playerToCursor.normalized * cursorDistance;
         virtualMouseOffset += constrainedCursorPosition - currentVirtualCursorPosition;
+
     }
 
     void CalculateMaxSpeed()
     {
         float configuredMoveSpeed = Mathf.Lerp(RigidSettings.MinSpeed, RigidSettings.MaxSpeed, GetMouseDistancePercentage());
         currentMaxSpeed = configuredMoveSpeed * dashController.MoveSpeedMultiplier;
-    }
-
-    Vector2 RemoveBlockedMovement(Vector2 moveDirection)
-    {
-        foreach (Vector2 collisionNormal in solidCollisionNormals.Values)
-        {
-            moveDirection = RemoveMovementIntoNormal(moveDirection, collisionNormal);
-        }
-
-        foreach (MovementCastConstraint castConstraint in movementCastConstraints)
-        {
-            moveDirection = LimitMovementByCast(moveDirection, castConstraint);
-        }
-
-        return moveDirection;
-    }
-
-    Vector2 LimitMovementByCast(Vector2 moveDirection, MovementCastConstraint castConstraint)
-    {
-        float inwardSpeed = Vector2.Dot(moveDirection, castConstraint.Normal);
-        float minimumAllowedInwardSpeed = -castConstraint.MaximumInwardSpeed;
-
-        if (inwardSpeed < minimumAllowedInwardSpeed)
-        {
-            moveDirection += castConstraint.Normal * (minimumAllowedInwardSpeed - inwardSpeed);
-        }
-
-        return moveDirection;
-    }
-
-    Vector2 RemoveMovementIntoNormal(Vector2 moveDirection, Vector2 collisionNormal)
-    {
-        float movementIntoObstacle = Vector2.Dot(moveDirection, collisionNormal);
-        bool isMovingIntoObstacle = movementIntoObstacle < 0f;
-
-        if (isMovingIntoObstacle)
-        {
-            moveDirection -= collisionNormal * movementIntoObstacle;
-        }
-
-        return moveDirection;
     }
 
     void ConfigureMovementCastFilter()

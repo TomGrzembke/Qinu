@@ -25,6 +25,9 @@ public class MovePlayer : RBGetter
     [SerializeField, Min(0f)] float collisionNormalRetentionTime = 0.03f;
     [SerializeField] Collider2D movementCollider;
     [SerializeField, Min(0f)] float movementCastSkin = 0.05f;
+    [SerializeField, Range(0f, 1f)] float wallCursorMultiplier = 0.1f;
+    [SerializeField, Range(0f, 5f)] float wallCursorParallelMultiplier = 0.6f;
+
 
     PlayerCharSO CharSO => (PlayerCharSO)charSOHolder.CharSO;
     PlayerCharSettings PlayerSettings => CharSO.CharSettings;
@@ -263,9 +266,9 @@ public class MovePlayer : RBGetter
         Vector2 playerPosition = transform.position.RemoveZ();
         Vector2 playerToCursor = currentVirtualCursorPosition - playerPosition;
 
-        if (IsAtWall )
+        if (IsAtWall)
         {
-            cursorDistance = 0;
+            cursorDistance *= GetWallCursorMultiplier(playerToCursor);
         }
 
         if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
@@ -273,6 +276,22 @@ public class MovePlayer : RBGetter
         Vector2 constrainedCursorPosition = playerPosition + playerToCursor.normalized * cursorDistance;
         virtualMouseOffset += constrainedCursorPosition - currentVirtualCursorPosition;
 
+    }
+
+    float GetWallCursorMultiplier(Vector2 playerToCursor)
+    {
+        if (IsVectorNearZero(playerToCursor)) return wallCursorMultiplier;
+
+        Vector2 cursorDirection = playerToCursor.normalized;
+        float strongestWallApproach = 0f;
+
+        foreach (Vector2 wallNormal in solidCollisionNormals.Values)
+        {
+            float wallApproach = Mathf.Max(0f, Vector2.Dot(cursorDirection, -wallNormal));
+            strongestWallApproach = Mathf.Max(strongestWallApproach, wallApproach);
+        }
+
+        return Mathf.Lerp(wallCursorParallelMultiplier, wallCursorMultiplier, strongestWallApproach);
     }
 
     void CalculateMaxSpeed()

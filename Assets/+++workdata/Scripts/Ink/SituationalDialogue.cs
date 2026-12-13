@@ -8,6 +8,10 @@ public class SituationalDialogue : MonoBehaviour
 
     public static SituationalDialogue Instance;
 
+    [SerializeField] int skipAmount = 1;
+
+    int currentSkipAmount;
+
     void Awake()
     {
         Instance = this;
@@ -15,6 +19,10 @@ public class SituationalDialogue : MonoBehaviour
 
     public void StartDialogue(string charName)
     {
+        currentSkipAmount++; 
+
+        if(currentSkipAmount <= skipAmount) return;
+
         charName = charName.Remove(0,7);
 
         if (charName.Contains("(Clone)"))

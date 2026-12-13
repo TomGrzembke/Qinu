@@ -6,7 +6,7 @@ Welcome Qinu! #speaker: Anthony
  == Ball
  Headache.. #speaker: Qinu
  Is this.. an air hockey arena? #speaker: Qinu
- Exactly! Let's play a bit! #speaker: Anthony
+ Exactly! Ball coming in! #speaker: Anthony
     ~Event ("Ball")
     ~Event ("AnthonyActive")
     ~Event ("GoalActive")
@@ -14,8 +14,9 @@ Welcome Qinu! #speaker: Anthony
  
  == Abilities
   ~Event ("Blocker")
+  ~Event ("Cage")
   ~Event ("ActivateAbilities")
- You will be able to use abilites. #speaker: Anthony
+ Winning grants you abilites. #speaker: Anthony
  Here's your first one! #speaker: Anthony
     ~Event ("GainDash")
  -> END
@@ -31,19 +32,20 @@ Activate it with the left mouse button. #speaker: Anthony
  -> END
  
   ==ActivateGoals
+   ~Event ("BlockSkip")
    ~Event ("GoalActive")
 Now that's a dash! #speaker: Anthony
-Whoever scores 3 Goals wins.
  -> END
  
    ==IntroMatchEnd
-Good match! #speaker: Anthony
+3 Goals marks Match End! #speaker: Anthony
 ~Event ("BarUp")
 See that bar up there?
     ~Event ("BarDown")
 It tracks your wins.
-Don't loose too much please, you seem nice.
     ~Event ("UpdateBar")
+Don't loose too much, you seem nice.
+Someone new! #speaker:Bodi
  -> END
  
  == StartArchive
@@ -65,4 +67,5 @@ Don't loose too much please, you seem nice.
     ~Event ("GainDash")
      Activate it with the left mouse button. #speaker: Anthony
          ~Event ("QHelp")
+        
  ->END

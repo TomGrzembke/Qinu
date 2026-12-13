@@ -13,6 +13,8 @@ public class MovePlayer : RBGetter
     [SerializeField] float wallCursorMultiplier = 0.1f;
     [SerializeField] float wallCursorParallelMultiplier = 0.6f;
     [SerializeField] float wallSpeedMultiplier = 1.2f;
+    [SerializeField] int cachedDirectionAmount = 5;
+    [SerializeField, Range(0f, 1f)] float maxCachedDirectionPercentage = 0.4f;
 
     PlayerCharSO CharSO => (PlayerCharSO)charSOHolder.CharSO;
     PlayerCharSettings PlayerSettings => CharSO.CharSettings;
@@ -32,9 +34,6 @@ public class MovePlayer : RBGetter
     readonly Dictionary<Collider2D, Vector2> solidCollisionNormals = new();
     readonly Dictionary<Collider2D, float> collisionNormalExpiryTimes = new();
     readonly List<Collider2D> expiredCollisionNormals = new();
-
-    [SerializeField] int cachedDirectionAmount = 5;
-    [SerializeField, Range(0f, 1f)] float maxCachedDirectionPercentage = 0.4f;
 
     Camera cam;
     public Vector2 DashAimPosition => currentVirtualCursorPosition;

@@ -25,8 +25,9 @@ public class MovePlayer : RBGetter
     [SerializeField, Min(0f)] float collisionNormalRetentionTime = 0.03f;
     [SerializeField] Collider2D movementCollider;
     [SerializeField, Min(0f)] float movementCastSkin = 0.05f;
-    [SerializeField, Range(0f, 1f)] float wallCursorMultiplier = 0.1f;
-    [SerializeField, Range(0f, 5f)] float wallCursorParallelMultiplier = 0.6f;
+    [SerializeField] float wallCursorMultiplier = 0.1f;
+    [SerializeField] float wallCursorParallelMultiplier = 0.6f;
+    [SerializeField] float wallSpeedMultiplier = 1.2f;
 
 
     PlayerCharSO CharSO => (PlayerCharSO)charSOHolder.CharSO;
@@ -268,14 +269,35 @@ public class MovePlayer : RBGetter
 
         if (IsAtWall)
         {
-            cursorDistance *= GetWallCursorMultiplier(playerToCursor);
+            //cursorDistance *= GetWallCursorMultiplier(playerToCursor);
         }
 
         if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
 
-        Vector2 constrainedCursorPosition = playerPosition + playerToCursor.normalized * cursorDistance;
-        virtualMouseOffset += constrainedCursorPosition - currentVirtualCursorPosition;
+        if (IsAtWall)
+        {
+            //There to fix "stickiness" to wall
+            //either seperate x and y cursordistance to fix rounding or set the offset differently to desired position with wall angle filtered out
+            //maybe vector forward right?
+            
+           /// var desiredCursorPos = ThirdPointOfTriangle(playerPosition, currentVirtualCursorPosition).c2;
+            var desiredCursorPos = new Vector2(playerPosition.x, currentVirtualCursorPosition.y);
+            playerToCursor = desiredCursorPos - playerPosition;
+        }
 
+        Vector2 constrainedCursorPosition = playerPosition + playerToCursor.normalized * cursorDistance;
+        var additiveOffset = constrainedCursorPosition - currentVirtualCursorPosition;
+
+        virtualMouseOffset += additiveOffset;
+
+    }
+
+    public (Vector2 c1, Vector2 c2) ThirdPointOfTriangle(Vector2 a, Vector2 b)
+    {
+        Vector2 ab = b - a;
+        Vector2 c1 = a + (Vector2)(Quaternion.Euler(0f, 0f, 60f) * ab);
+        Vector2 c2 = a + (Vector2)(Quaternion.Euler(0f, 0f, -60f) * ab);
+        return (c1, c2);
     }
 
     float GetWallCursorMultiplier(Vector2 playerToCursor)
@@ -298,6 +320,11 @@ public class MovePlayer : RBGetter
     {
         float configuredMoveSpeed = Mathf.Lerp(RigidSettings.MinSpeed, RigidSettings.MaxSpeed, GetMouseDistancePercentage());
         currentMaxSpeed = configuredMoveSpeed * dashController.MoveSpeedMultiplier;
+
+        if (IsAtWall)
+        {
+            currentMaxSpeed *= wallSpeedMultiplier;
+        }
     }
 
     void ConfigureMovementCastFilter()

@@ -6,29 +6,13 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(DashController), typeof(CharSOHolder))]
 public class MovePlayer : RBGetter
 {
-    readonly struct MovementCastConstraint
-    {
-        public readonly Vector2 Normal;
-        public readonly float MaximumInwardSpeed;
-
-        public MovementCastConstraint(Vector2 normal, float maximumInwardSpeed)
-        {
-            Normal = normal;
-            MaximumInwardSpeed = maximumInwardSpeed;
-        }
-    }
-
     const float PREVIOUS_PHYSICS_STEP = 0.02f;
-    const int MOVEMENT_CAST_HIT_CAPACITY = 8;
 
     [SerializeField] Transform virtualMouseDebug;
     [SerializeField, Min(0f)] float collisionNormalRetentionTime = 0.03f;
-    [SerializeField] Collider2D movementCollider;
-    [SerializeField, Min(0f)] float movementCastSkin = 0.05f;
     [SerializeField] float wallCursorMultiplier = 0.1f;
     [SerializeField] float wallCursorParallelMultiplier = 0.6f;
     [SerializeField] float wallSpeedMultiplier = 1.2f;
-
 
     PlayerCharSO CharSO => (PlayerCharSO)charSOHolder.CharSO;
     PlayerCharSettings PlayerSettings => CharSO.CharSettings;
@@ -48,9 +32,6 @@ public class MovePlayer : RBGetter
     readonly Dictionary<Collider2D, Vector2> solidCollisionNormals = new();
     readonly Dictionary<Collider2D, float> collisionNormalExpiryTimes = new();
     readonly List<Collider2D> expiredCollisionNormals = new();
-    readonly List<MovementCastConstraint> movementCastConstraints = new();
-    readonly RaycastHit2D[] movementCastHits = new RaycastHit2D[MOVEMENT_CAST_HIT_CAPACITY];
-    ContactFilter2D movementCastFilter;
 
     [SerializeField] int cachedDirectionAmount = 5;
     [SerializeField, Range(0f, 1f)] float maxCachedDirectionPercentage = 0.4f;
@@ -71,7 +52,6 @@ public class MovePlayer : RBGetter
         charSOHolder = GetComponent<CharSOHolder>();
         dashController = GetComponent<DashController>();
         currentMaxSpeed = RigidSettings.MaxSpeed;
-        ConfigureMovementCastFilter();
     }
 
     void OnEnable()
@@ -92,7 +72,6 @@ public class MovePlayer : RBGetter
         solidCollisionNormals.Clear();
         collisionNormalExpiryTimes.Clear();
         expiredCollisionNormals.Clear();
-        movementCastConstraints.Clear();
         isReturningFromDash = false;
         rb.linearVelocity = Vector3.zero;
     }
@@ -101,7 +80,6 @@ public class MovePlayer : RBGetter
     {
         cachedDirectionAmount = Mathf.Max(1, cachedDirectionAmount);
         collisionNormalRetentionTime = Mathf.Max(0f, collisionNormalRetentionTime);
-        movementCastSkin = Mathf.Max(0f, movementCastSkin);
     }
 
     Vector2 SampleMoveDirection()
@@ -193,7 +171,6 @@ public class MovePlayer : RBGetter
 
         currentMoveDirection = SampleMoveDirection();
         CalculateMaxSpeed();
-        UpdateMovementCastNormals(currentMoveDirection);
         UpdateVelocity(currentMoveDirection);
 
         ClampVelocity();
@@ -284,7 +261,7 @@ public class MovePlayer : RBGetter
         {
             cursorDistance *= GetWallCursorMultiplier(playerToCursor);
         }
-        
+
         if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
 
         if (IsAtWall)
@@ -347,43 +324,6 @@ public class MovePlayer : RBGetter
         if (IsAtWall)
         {
             currentMaxSpeed *= wallSpeedMultiplier;
-        }
-    }
-
-    void ConfigureMovementCastFilter()
-    {
-        int collidingLayers = Physics2D.GetLayerCollisionMask(gameObject.layer);
-        movementCastFilter = new ContactFilter2D
-        {
-            useTriggers = false,
-            useLayerMask = true,
-            layerMask = collidingLayers,
-        };
-    }
-
-    void UpdateMovementCastNormals(Vector2 moveDirection)
-    {
-        movementCastConstraints.Clear();
-
-        if (!movementCollider) return;
-        if (IsVectorNearZero(moveDirection)) return;
-
-        Vector2 castDirection = moveDirection.normalized;
-        float projectedSpeed = Mathf.Max(rb.linearVelocity.magnitude, currentMaxSpeed);
-        float castDistance = projectedSpeed * Time.fixedDeltaTime + movementCastSkin;
-        int hitCount = movementCollider.Cast(castDirection, movementCastFilter, movementCastHits, castDistance);
-
-        for (int i = 0; i < hitCount; i++)
-        {
-            RaycastHit2D castHit = movementCastHits[i];
-
-            if (!castHit.collider) continue;
-            if (castHit.collider.CompareTag("Puk")) continue;
-            if (IsVectorNearZero(castHit.normal)) continue;
-
-            float availableDistance = Mathf.Max(0f, castHit.distance - movementCastSkin);
-            float maximumInwardSpeed = availableDistance / Time.fixedDeltaTime;
-            movementCastConstraints.Add(new MovementCastConstraint(castHit.normal, maximumInwardSpeed));
         }
     }
 

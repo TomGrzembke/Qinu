@@ -4,7 +4,9 @@ Welcome Qinu! #speaker: Anthony
  -> END
  
  == Ball
+ ~Event ("HeadacheStart")
  Headache.. #speaker: Qinu
+  ~Event ("HeadacheStop")
  Is this.. an air hockey arena? #speaker: Qinu
  Exactly! Ball coming in! #speaker: Anthony
     ~Event ("Ball")

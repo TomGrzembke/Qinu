@@ -17,7 +17,9 @@ public class DialogueBox : MonoBehaviour
 
     Coroutine displayLineCoroutine;
     float typeSpeed => DialogueController.Instance.TypeSpeed / typeSpeedMultiplier;
-    const string textAlpha = "<color=#00000000>";
+    const string BLACK_TEXT_ALPHA = "<color=#000000FF>";
+    const string INVIS_TEXT_ALPHA = "<color=#00000000>";
+    const string WHITE_TEXT_ALPHA = "<color=#FFFFFFFF>";
 
     bool continueTrigger;
     [field: SerializeField] public bool IsTyping { get; private set; } 
@@ -75,7 +77,7 @@ public class DialogueBox : MonoBehaviour
             alphaIndex++;
             dialogueText.text = originalText;
 
-            displayedText = dialogueText.text.Insert(alphaIndex, textAlpha);
+            displayedText = dialogueText.text.Insert(alphaIndex, INVIS_TEXT_ALPHA);
             dialogueText.text = displayedText;
             SoundManager.Instance.PlayVoice(voice);
 

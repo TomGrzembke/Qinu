@@ -11,7 +11,7 @@ public class ExhibitSettingsSO : ScriptableObject
     void OnValidate()
     {
         TimeUntilWarning = Mathf.Max(0f, TimeUntilWarning);
-        TimeUntilWarning = Mathf.Max(TimeUntilWarning, TimeUntilReset);
+        TimeUntilReset = Mathf.Max(TimeUntilWarning, TimeUntilReset);
     }
 
     public void SetExhibitMode(bool newState)

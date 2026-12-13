@@ -6,6 +6,7 @@ public class InactivityReset : MonoBehaviour
     [SerializeField] ExhibitSettingsSO exhibitSettingsSO;
     [SerializeField] GameObject warningObject;
 
+    const float MOUSE_MOVE_THRESHOLD = 0.01f;
     float inactiveTime;
     bool resetTriggered;
     InputAction anyInputAction;
@@ -58,7 +59,21 @@ public class InactivityReset : MonoBehaviour
         GameStateManager.Instance.ResetGame();
     }
 
-    bool HasInput() => anyInputAction.IsPressed();
+    bool HasInput()
+    {
+        if (anyInputAction != null && anyInputAction.IsPressed()) return true;
+
+        var mouse = Mouse.current;
+        if (mouse == null) return false;
+            
+        bool clicked = mouse.leftButton.isPressed
+                    || mouse.rightButton.isPressed
+                    || mouse.middleButton.isPressed;
+
+        bool moved = mouse.delta.ReadValue().sqrMagnitude > MOUSE_MOVE_THRESHOLD * MOUSE_MOVE_THRESHOLD;
+
+        return clicked || moved;
+    }
 
     void RegisterInput()
     {

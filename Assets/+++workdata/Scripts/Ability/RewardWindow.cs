@@ -214,6 +214,7 @@ public class RewardWindow : MonoBehaviour
     void ReceiveReward(int buttonID)
     {
         AbilitySlotManager.Instance.AddNewAbility(rewards[buttonID], rewardRarities[buttonID]);
+        AbilitySlotManager.Instance.ResetCooldowns();
         Close();
     }
 

@@ -31,15 +31,16 @@ public class Punch : Ability
 
         var sizeUp = SlotManager.GetComponentInChildren<SizeUp>();
         var time = timePerRarity[EvaluateRaritySizing(timePerRarity.Length)];
+        var playerPos = SlotManager.PlayerObj.position;
 
         for (int i = 0; i < handsPerRarity[EvaluateRaritySizing(handsPerRarity.Length)]; i++)
         {
             punches.Add(null);
             punchController.Add(null);
 
-            var newPosition = handPositions[i].position;
+            var newPosition = playerPos + transform.position - handPositions[i].position;
 
-            punches[i] = Instantiate(punchPrefab, newPosition , Quaternion.identity);
+            punches[i] = Instantiate(punchPrefab, newPosition, Quaternion.identity);
 
             if (sizeUp != null && sizeUp.IsSizeUpActive)
             {
@@ -71,7 +72,7 @@ public class Punch : Ability
     {
         for (int i = 0; i < punchController.Count; i++)
         {
-            if(punchController[i] == null) return;
+            if (punchController[i] == null) return;
 
             punchController[i].Stop();
             punchController[i].OnAttackFinishedIndex -= PunchFinished;

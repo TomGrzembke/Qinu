@@ -6087,6 +6087,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Toggle] ExhibitMode'
       objectReference: {fileID: 0}
+    - target: {fileID: 3880445229727635684, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3889770459980273277, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_SizeDelta.y
       value: 41.074

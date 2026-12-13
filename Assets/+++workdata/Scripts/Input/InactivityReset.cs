@@ -37,7 +37,7 @@ public class InactivityReset : MonoBehaviour
             return;
         }
 
-        inactiveTime += Time.unscaledDeltaTime;
+        inactiveTime += Time.deltaTime;
 
         if (warningObject && !warningObject.activeSelf && inactiveTime >= exhibitSettingsSO.TimeUntilWarning)
         {

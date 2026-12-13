@@ -276,20 +276,41 @@ public class MovePlayer : RBGetter
 
         if (IsAtWall)
         {
-            //There to fix "stickiness" to wall
-            //either seperate x and y cursordistance to fix rounding or set the offset differently to desired position with wall angle filtered out
-            //maybe vector forward right?
-            
-           /// var desiredCursorPos = ThirdPointOfTriangle(playerPosition, currentVirtualCursorPosition).c2;
-            var desiredCursorPos = new Vector2(playerPosition.x, currentVirtualCursorPosition.y);
-            playerToCursor = desiredCursorPos - playerPosition;
+            Vector2 wallNormal = GetRelevantWallNormal(playerToCursor);
+            Vector2 wallTangent = Vector2.Perpendicular(wallNormal).normalized;
+            Vector2 alongWall = Vector2.Dot(playerToCursor, wallTangent) * wallTangent;
+
+            // Reject aim into the wall, while preserving aim along it. This also works for slopes.
+            if (!IsVectorNearZero(alongWall))
+            {
+            }
+                playerToCursor = alongWall;
         }
 
-        Vector2 constrainedCursorPosition = playerPosition + playerToCursor.normalized * cursorDistance;
+        // Keep the projected along-wall length; only shorten it if it is still outside the cursor radius.
+        Vector2 constrainedCursorPosition = playerPosition + Vector2.ClampMagnitude(playerToCursor, cursorDistance);
         var additiveOffset = constrainedCursorPosition - currentVirtualCursorPosition;
 
         virtualMouseOffset += additiveOffset;
 
+    }
+
+    Vector2 GetRelevantWallNormal(Vector2 playerToCursor)
+    {
+        Vector2 cursorDirection = playerToCursor.normalized;
+        Vector2 relevantNormal = Vector2.zero;
+        float strongestWallApproach = float.NegativeInfinity;
+
+        foreach (Vector2 wallNormal in solidCollisionNormals.Values)
+        {
+            float wallApproach = Vector2.Dot(cursorDirection, -wallNormal);
+            if (wallApproach <= strongestWallApproach) continue;
+
+            strongestWallApproach = wallApproach;
+            relevantNormal = wallNormal;
+        }
+
+        return relevantNormal;
     }
 
     public (Vector2 c1, Vector2 c2) ThirdPointOfTriangle(Vector2 a, Vector2 b)

@@ -209,7 +209,7 @@ public class MovePlayer : RBGetter
     void UpdateVelocity(Vector2 moveDirection)
     {
         Vector2 currentVelocity = rb.linearVelocity;
-        Vector2 desiredVelocity = GetDesiredVelocity(moveDirection);
+        Vector2 desiredVelocity = RemoveWallInwardVelocity(GetDesiredVelocity(moveDirection));
 
         if (desiredVelocity == Vector2.zero)
         {
@@ -227,7 +227,20 @@ public class MovePlayer : RBGetter
             currentVelocity = Vector2.MoveTowards(currentVelocity, desiredVelocity, maximumVelocityChange);
         }
 
-        rb.linearVelocity = currentVelocity;
+        rb.linearVelocity = RemoveWallInwardVelocity(currentVelocity);
+    }
+
+    Vector2 RemoveWallInwardVelocity(Vector2 velocity)
+    {
+        foreach (Vector2 wallNormal in solidCollisionNormals.Values)
+        {
+            float inwardSpeed = Vector2.Dot(velocity, -wallNormal);
+            if (inwardSpeed <= 0f) continue;
+
+            velocity += wallNormal * inwardSpeed;
+        }
+
+        return velocity;
     }
 
     Vector2 GetDesiredVelocity(Vector2 moveDirection)
@@ -269,9 +282,9 @@ public class MovePlayer : RBGetter
 
         if (IsAtWall)
         {
-            //cursorDistance *= GetWallCursorMultiplier(playerToCursor);
+            cursorDistance *= GetWallCursorMultiplier(playerToCursor);
         }
-
+        
         if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
 
         if (IsAtWall)
@@ -280,19 +293,16 @@ public class MovePlayer : RBGetter
             Vector2 wallTangent = Vector2.Perpendicular(wallNormal).normalized;
             Vector2 alongWall = Vector2.Dot(playerToCursor, wallTangent) * wallTangent;
 
-            // Reject aim into the wall, while preserving aim along it. This also works for slopes.
             if (!IsVectorNearZero(alongWall))
             {
-            }
                 playerToCursor = alongWall;
+            }
         }
 
-        // Keep the projected along-wall length; only shorten it if it is still outside the cursor radius.
         Vector2 constrainedCursorPosition = playerPosition + Vector2.ClampMagnitude(playerToCursor, cursorDistance);
         var additiveOffset = constrainedCursorPosition - currentVirtualCursorPosition;
 
         virtualMouseOffset += additiveOffset;
-
     }
 
     Vector2 GetRelevantWallNormal(Vector2 playerToCursor)
@@ -311,14 +321,6 @@ public class MovePlayer : RBGetter
         }
 
         return relevantNormal;
-    }
-
-    public (Vector2 c1, Vector2 c2) ThirdPointOfTriangle(Vector2 a, Vector2 b)
-    {
-        Vector2 ab = b - a;
-        Vector2 c1 = a + (Vector2)(Quaternion.Euler(0f, 0f, 60f) * ab);
-        Vector2 c2 = a + (Vector2)(Quaternion.Euler(0f, 0f, -60f) * ab);
-        return (c1, c2);
     }
 
     float GetWallCursorMultiplier(Vector2 playerToCursor)

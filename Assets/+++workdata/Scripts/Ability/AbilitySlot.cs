@@ -214,16 +214,16 @@ public class AbilitySlot : MonoBehaviour
         if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilitySelect) return true;
         if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilityExchange) return true;
 
-        if(blockedByCage && MinigameManager.Instance.IsCageActive) return true;
-
         var inDialogue = DialogueController.Instance.InDialogue;
         var isTyping = DialogueController.Instance.GetIsTyping();
 
-        if (blockedByText && blockSkipTrigger && !isTyping && inDialogue)
+        if (blockSkipTrigger && !isTyping)
         {
             blockSkipTrigger = false;
             return false;
         }
+
+        if(blockedByCage && MinigameManager.Instance.IsCageActive) return true;
 
         if (blockedByText && inDialogue) return true;
         if (blockedByTyping && isTyping) return true;

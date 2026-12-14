@@ -24,17 +24,14 @@ Welcome Qinu! #speaker: Anthony
  -> END
  
  == AbilityGained
-~Event ("BlockSkip")
 Activate it with the left mouse button. #speaker: Anthony 
  -> END
  
   == QHelp
-  ~Event ("BlockSkip")
  Left mouse button activates your first Slot. #speaker: Anthony
  -> END
  
   ==ActivateGoals
-   ~Event ("BlockSkip")
    ~Event ("GoalActive")
 Now that's a dash! #speaker: Anthony
  -> END

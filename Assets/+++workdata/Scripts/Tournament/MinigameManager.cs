@@ -37,6 +37,8 @@ public class MinigameManager : MonoBehaviour
 
     public static event Action<Vector2> OnGoalShot;
 
+    [field: SerializeField] public bool IsCageActive { get; private set; } 
+
     public bool TryGetGoalMiddle(bool isRight, out Vector2 goalMiddle)
     {
         Transform goalStart = isRight ? RightGoalStart : LeftGoalStart;
@@ -125,13 +127,15 @@ public class MinigameManager : MonoBehaviour
 
     public void CageBall()
     {
+        IsCageActive = true;
+        Cage.SetActive(IsCageActive);
         Puk.position = pukResetPos.position;
-        Cage.SetActive(true);
     }
 
     public void ReleaseBall()
     {
-        Cage.SetActive(false);
+        IsCageActive = false;
+        Cage.SetActive(IsCageActive);
     }
 
     void UpdateCounter()

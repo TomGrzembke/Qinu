@@ -14,8 +14,10 @@ public class AbilitySlot : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] bool blockedByUI = false;
+    [SerializeField] bool blockedByTyping = false;
     [SerializeField] bool blockedByText = false;
     [SerializeField] bool blockedByAbilitySelect = false;
+    [SerializeField] bool blockedByCage = false;
 
     [Header("References")]
     public GameObject CurrentAbilityPrefab => currentAbilityPrefab;
@@ -212,13 +214,19 @@ public class AbilitySlot : MonoBehaviour
         if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilitySelect) return true;
         if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilityExchange) return true;
 
-        if (blockSkipTrigger && !DialogueController.Instance.GetIsTyping())
+        if(blockedByCage && MinigameManager.Instance.IsCageActive) return true;
+
+        var inDialogue = DialogueController.Instance.InDialogue;
+        var isTyping = DialogueController.Instance.GetIsTyping();
+
+        if (blockedByText && blockSkipTrigger && !isTyping && inDialogue)
         {
             blockSkipTrigger = false;
             return false;
         }
 
-        if (blockedByText && DialogueController.Instance.InDialogue) return true;
+        if (blockedByText && inDialogue) return true;
+        if (blockedByTyping && isTyping) return true;
 
         PointerEventData eventDataCurrentPosition = new(EventSystem.current)
         {

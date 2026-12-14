@@ -1045,6 +1045,7 @@ MonoBehaviour:
   - 25
   goalSlowMo: {fileID: 11400000, guid: 4a90affddfa86ac46b9a4285f1a06254, type: 2}
   matchEndSlowMo: {fileID: 11400000, guid: 1d5f8676169675045ae8558be8deb873, type: 2}
+  <IsCageActive>k__BackingField: 0
 --- !u!4 &371557603 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5162249356282315601, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
@@ -10356,7 +10357,15 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: blockedByCage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: blockedByText
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: blockedByTyping
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7472891150874132316, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}

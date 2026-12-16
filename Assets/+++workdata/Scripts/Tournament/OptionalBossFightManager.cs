@@ -233,5 +233,11 @@ public class OptionalBossFightManager : MonoBehaviour
         choiceCanvasGroup.alpha = visible ? 1f : 0f;
         choiceCanvasGroup.interactable = visible;
         choiceCanvasGroup.blocksRaycasts = visible;
+
+        if(fightButton.TryGetComponent(out UIFocusObject focusObj))
+        {
+            focusObj.Select();
+        }
+
     }
 }

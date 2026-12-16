@@ -2202,7 +2202,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2239280143931799125, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 2115141659}
   m_SourcePrefab: {fileID: 100100000, guid: cfc23da46d94575428c43267177eb966, type: 3}
 --- !u!114 &627196423 stripped
 MonoBehaviour:
@@ -2230,7 +2233,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
   m_PrefabInstance: {fileID: 627196422}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2115141655}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa484b69962e4d64ba5fe5dd3c6cb1f3, type: 3}
@@ -4004,6 +4007,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -1.04
       objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_Name
       value: '[Button] X'
@@ -5100,6 +5107,34 @@ PrefabInstance:
       propertyPath: m_text
       value: HECK YEAH
       objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -122
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_Name
       value: '[Button] HECK YEAH'
@@ -5119,7 +5154,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 1456376860}
   m_SourcePrefab: {fileID: 100100000, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
 --- !u!224 &1456376857 stripped
 RectTransform:
@@ -5131,12 +5169,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 173902013376082554, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
   m_PrefabInstance: {fileID: 1456376856}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1456376859}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1456376859 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+  m_PrefabInstance: {fileID: 1456376856}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1456376860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456376859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
 --- !u!1 &1481268323
 GameObject:
   m_ObjectHideFlags: 0
@@ -6852,6 +6907,26 @@ PrefabInstance:
       propertyPath: m_text
       value: Go to End
       objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -122
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_Name
       value: '[Button] Go to End'
@@ -6927,6 +7002,23 @@ Transform:
   - {fileID: 1494557042}
   m_Father: {fileID: 1193734177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2115141655 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2239280143931799125, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 627196422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2115141659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115141655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
 --- !u!114 &2131651262 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}

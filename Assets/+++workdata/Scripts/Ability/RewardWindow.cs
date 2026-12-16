@@ -67,6 +67,11 @@ public class RewardWindow : MonoBehaviour
         StopChoicePressedAnimation();
 
         currentRewarWindowCoroutine = StartCoroutine(ShowCoroutine());
+
+        foreach(var focusObjects in GetComponentsInChildren<UIFocusObject>())
+        {
+            focusObjects.Select();
+        }
     }
 
     [ButtonMethod]
@@ -322,7 +327,7 @@ public class RewardWindow : MonoBehaviour
         {
             abilityExchange.enabled = false;
         }
-        
+
         InAbilityExchange = false;
         abilityExchange.OnSlotSelected -= SelectedSlot;
         rewardSelected = null;

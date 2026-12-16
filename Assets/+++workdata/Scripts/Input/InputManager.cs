@@ -18,6 +18,8 @@ public class InputManager : MonoBehaviour
     [Header("Cursor Confinement settings")]
     [Tooltip("Virtual cursor pixels added per mouse-axis unit.")]
     [SerializeField] float mouseSensitivity = 1.6f;
+    [SerializeField] float controllerSensitivity = 1.6f;
+    [SerializeField] float stickDeadzone = 0.1f;
 
     [SerializeField] int edgeThreshold = 50;
     [SerializeField] float virtualMouseYOffset = 3;
@@ -120,7 +122,10 @@ public class InputManager : MonoBehaviour
         HideCursor();
     }
 
-    void Movement(Vector2 direction) => MovementVec = direction;
+    void Movement(Vector2 direction)
+    {
+        MovementVec = direction;
+    }
 
     public void ShowCursor()
     {
@@ -160,6 +165,21 @@ public class InputManager : MonoBehaviour
 
     void CalculateMouseDelta()
     {
+        if (Gamepad.all.Count > 0)
+        {
+            Vector2 stick = Gamepad.current.leftStick.ReadValue();
+
+            if (stick.sqrMagnitude > stickDeadzone * stickDeadzone)
+            {
+                additionalDelta.x += stick.x * controllerSensitivity * Time.deltaTime * 50;
+                additionalDelta.y += stick.y * controllerSensitivity * Time.deltaTime * 50;
+            }
+
+            MouseDelta = additionalDelta;
+
+            return;
+        }
+
         if (Cursor.lockState == CursorLockMode.Locked)
         {
             additionalDelta.x += Input.GetAxis("Mouse X") * mouseSensitivity;

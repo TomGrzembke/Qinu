@@ -2725,6 +2725,8 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
   mouseSensitivity: 16
+  controllerSensitivity: 31
+  stickDeadzone: 0.08
   edgeThreshold: 50
   virtualMouseYOffset: 3
 --- !u!1 &1570237331

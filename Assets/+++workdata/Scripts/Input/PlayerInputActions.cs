@@ -103,7 +103,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""Ability0"",
-                    ""type"": ""Value"",
+                    ""type"": ""Button"",
                     ""id"": ""00c1d2f7-7cd9-410d-8b37-b220281ac52f"",
                     ""expectedControlType"": """",
                     ""processors"": """",
@@ -121,7 +121,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""Ability2"",
-                    ""type"": ""Value"",
+                    ""type"": ""Button"",
                     ""id"": ""568fbf71-ba6b-412a-9a55-700afcc8ad84"",
                     ""expectedControlType"": """",
                     ""processors"": """",
@@ -130,7 +130,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""Ability3"",
-                    ""type"": ""Value"",
+                    ""type"": ""Button"",
                     ""id"": ""3548f6b1-d365-4e0f-b6c3-254f892efdff"",
                     ""expectedControlType"": """",
                     ""processors"": """",
@@ -449,6 +449,50 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""fd9c4930-7e48-4337-80db-b11e044b45e8"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""620b373b-0fbb-4784-a154-8430bb67c709"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c497a614-481d-4b04-acba-00270c4d36d0"",
+                    ""path"": ""<WebGLGamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9c6a4317-2f3d-43d3-a9f6-9bc0eb0753b8"",
+                    ""path"": ""<WebGLGamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""fb49f226-b5d1-47e0-b58b-77e07b94e478"",
                     ""path"": ""<Mouse>/position"",
                     ""interactions"": """",
@@ -537,6 +581,28 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""6d615705-93cc-41bf-8124-1771736ed15f"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability0"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""84e8c256-65f6-4753-abc5-b1b941f37cd3"",
+                    ""path"": ""<WebGLGamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability0"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""372ee11e-4513-4e9b-b132-0e0cebfdb4b8"",
                     ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
@@ -603,6 +669,28 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""9ab09e9a-c5c5-467b-b555-e9eb4bbf68c8"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""491990bd-a4ba-4131-a655-d774d229dc05"",
+                    ""path"": ""<WebGLGamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""ccf0a434-7199-4d93-8d17-edffeff34d75"",
                     ""path"": ""<Keyboard>/3"",
                     ""interactions"": """",
@@ -638,6 +726,28 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""286ea813-92b8-4d0d-b663-3ac288246437"",
                     ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9155c09e-57f2-49e4-bb22-3c7e14d131d5"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0b9d4a11-b30d-4105-919a-88fcae024417"",
+                    ""path"": ""<WebGLGamepad>/buttonEast"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

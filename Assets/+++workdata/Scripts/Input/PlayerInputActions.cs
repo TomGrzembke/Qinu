@@ -226,6 +226,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ControllerInput"",
+                    ""type"": ""Button"",
+                    ""id"": ""28bde325-0b05-4d6d-a0e6-57c872699ba5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -701,6 +710,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Archive"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e918b48c-6753-4452-aa08-8d06c4b5121a"",
+                    ""path"": ""<Gamepad>/*"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ControllerInput"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -752,6 +772,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_Debug7 = m_Player.FindAction("Debug7", throwIfNotFound: true);
         m_Player_Reset = m_Player.FindAction("Reset", throwIfNotFound: true);
         m_Player_Archive = m_Player.FindAction("Archive", throwIfNotFound: true);
+        m_Player_ControllerInput = m_Player.FindAction("ControllerInput", throwIfNotFound: true);
         // UserInterface
         m_UserInterface = asset.FindActionMap("UserInterface", throwIfNotFound: true);
         m_UserInterface_SkillTree = m_UserInterface.FindAction("SkillTree", throwIfNotFound: true);
@@ -851,6 +872,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Debug7;
     private readonly InputAction m_Player_Reset;
     private readonly InputAction m_Player_Archive;
+    private readonly InputAction m_Player_ControllerInput;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -923,6 +945,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Archive => m_Wrapper.m_Player_Archive;
         /// <summary>
+        /// Provides access to the underlying input action "Player/ControllerInput".
+        /// </summary>
+        public InputAction @ControllerInput => m_Wrapper.m_Player_ControllerInput;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -993,6 +1019,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Archive.started += instance.OnArchive;
             @Archive.performed += instance.OnArchive;
             @Archive.canceled += instance.OnArchive;
+            @ControllerInput.started += instance.OnControllerInput;
+            @ControllerInput.performed += instance.OnControllerInput;
+            @ControllerInput.canceled += instance.OnControllerInput;
         }
 
         /// <summary>
@@ -1049,6 +1078,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Archive.started -= instance.OnArchive;
             @Archive.performed -= instance.OnArchive;
             @Archive.canceled -= instance.OnArchive;
+            @ControllerInput.started -= instance.OnControllerInput;
+            @ControllerInput.performed -= instance.OnControllerInput;
+            @ControllerInput.canceled -= instance.OnControllerInput;
         }
 
         /// <summary>
@@ -1290,6 +1322,13 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnArchive(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ControllerInput" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnControllerInput(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UserInterface" which allows adding and removing callbacks.

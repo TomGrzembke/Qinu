@@ -156,6 +156,7 @@ MonoBehaviour:
   textComponent: {fileID: 2296076009455893425}
   button: {fileID: 173902013376082554}
   eventTrigger: {fileID: 5184902436081512420}
+  deactivateHighlightOnSelect: 1
 --- !u!222 &7388481151802013899
 CanvasRenderer:
   m_ObjectHideFlags: 0

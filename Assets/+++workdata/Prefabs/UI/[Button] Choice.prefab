@@ -134,6 +134,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9091336928690234989}
+  - component: {fileID: 5640690059633793800}
   - component: {fileID: 4954851375121333377}
   - component: {fileID: 5270291908452194902}
   - component: {fileID: 1166175638878950633}
@@ -167,6 +168,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5640690059633793800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2239280143931799125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c84ebb81d703b142a0f76bb1da025bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FocusHighlight
+  highlightObject: {fileID: 3363029205417664863}
+  eventTrigger: {fileID: 8991881046742179527}
 --- !u!114 &4954851375121333377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,8 +204,8 @@ MonoBehaviour:
   scaler: {fileID: 8111598171624095345}
   textComponent: {fileID: 4989767012262521468}
   button: {fileID: 1166175638878950633}
-  highlightObject: {fileID: 0}
   eventTrigger: {fileID: 8991881046742179527}
+  deactivateHighlightOnSelect: 1
 --- !u!222 &5270291908452194902
 CanvasRenderer:
   m_ObjectHideFlags: 0

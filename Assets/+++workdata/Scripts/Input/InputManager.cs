@@ -14,6 +14,8 @@ public class InputManager : MonoBehaviour
     [field: SerializeField] public InputAction LeftclickAction { get; private set; }
     [field: SerializeField] public InputAction RightClickAction { get; private set; }
     [field: SerializeField] public InputAction Ability0Action { get; private set; }
+    [field: SerializeField] public InputAction AnyControllerInput { get; private set; }
+
 
     [Header("Cursor Confinement settings")]
     [Tooltip("Virtual cursor pixels added per mouse-axis unit.")]
@@ -88,6 +90,7 @@ public class InputManager : MonoBehaviour
         MousePosAction = input.Player.MousePos;
 
         LeftclickAction = input.Player.LeftClick;
+        AnyControllerInput = input.Player.ControllerInput;
         LeftclickAction.performed += ctx => SetLeftClickPressed(true);
         LeftclickAction.canceled += ctx => SetLeftClickPressed(false);
 

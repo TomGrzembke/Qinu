@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class UIFocusObject : MonoBehaviour
@@ -10,6 +11,13 @@ public class UIFocusObject : MonoBehaviour
     void OnEnable()
     {
         Select();
+
+        InputManager.Instance.SubscribeTo(AnyControllerInput, InputManager.Instance.AnyControllerInput);
+    }
+
+    void OnDisable()
+    {
+        InputManager.Instance.DesubscribeTo(AnyControllerInput, InputManager.Instance.AnyControllerInput);
     }
 
     public void Select()
@@ -34,5 +42,12 @@ public class UIFocusObject : MonoBehaviour
         if (objectRenderer != null && Mathf.Approximately(objectRenderer.GetInheritedAlpha(), 0)) return;
 
         EventSystem.current.SetSelectedGameObject(gameObject);
+    }
+
+    void AnyControllerInput(InputAction.CallbackContext ctx)
+    {
+        if(EventSystem.current.currentSelectedGameObject != null) return;
+
+        TrySelect();
     }
 }

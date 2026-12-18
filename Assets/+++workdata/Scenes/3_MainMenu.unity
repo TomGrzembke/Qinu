@@ -6363,6 +6363,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[LayoutGroup] Buttons'
       objectReference: {fileID: 0}
+    - target: {fileID: 1851731925181964133, guid: a76193985eb95514ba672ad7082579b1, type: 3}
+      propertyPath: deactivateHighlightOnSelect
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2616942689358540906, guid: a76193985eb95514ba672ad7082579b1, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -6614,6 +6618,10 @@ PrefabInstance:
     - target: {fileID: 4177521296542964902, guid: a76193985eb95514ba672ad7082579b1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4721937486691757623, guid: a76193985eb95514ba672ad7082579b1, type: 3}
+      propertyPath: deactivateHighlightOnSelect
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6955597213508551190, guid: a76193985eb95514ba672ad7082579b1, type: 3}
       propertyPath: m_AnchorMax.y

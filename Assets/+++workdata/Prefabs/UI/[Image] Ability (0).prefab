@@ -858,8 +858,10 @@ MonoBehaviour:
   <Performed>k__BackingField: 0
   slotIndex: 0
   blockedByUI: 0
+  blockedByTyping: 0
   blockedByText: 0
   blockedByAbilitySelect: 0
+  blockedByCage: 0
   currentAbilityPrefab: {fileID: 0}
   <CurrentAbility>k__BackingField: {fileID: 0}
   abilityImage: {fileID: 7973025829122966687}
@@ -970,6 +972,38 @@ MonoBehaviour:
             m_BoolArgument: 1
           m_CallState: 2
   - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7472891150874132316}
+          m_TargetAssemblyTypeName: AbilitySlot, Assembly-CSharp
+          m_MethodName: SetHighlighted
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 9
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7472891150874132316}
+          m_TargetAssemblyTypeName: AbilitySlot, Assembly-CSharp
+          m_MethodName: SetHighlighted
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+  - eventID: 10
     callback:
       m_PersistentCalls:
         m_Calls:

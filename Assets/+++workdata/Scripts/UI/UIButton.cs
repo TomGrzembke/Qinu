@@ -2,7 +2,6 @@ using MyBox;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -21,6 +20,8 @@ public class UIButton : MonoBehaviour
     [SerializeField] TextMeshProUGUI textComponent;
     [SerializeField] Button button;
     [SerializeField] EventTrigger eventTrigger;
+
+    [SerializeField] bool deactivateHighlightOnSelect = true;
 
     const string BUTTON_NAME_SYNTAX = "[Button]";
     const string TEXT_NAME_SYNTAX = "[Text]";
@@ -44,6 +45,13 @@ public class UIButton : MonoBehaviour
         RemoveTriggerListeners();
         eventTrigger.AddTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
         eventTrigger.AddTriggerListener(EventTriggerType.PointerExit, PointerExit);
+        eventTrigger.AddTriggerListener(EventTriggerType.Select, PointerEnter);
+        eventTrigger.AddTriggerListener(EventTriggerType.Deselect, PointerExit);
+    }
+
+    void OnEnable()
+    {
+        TryDehighlight();
     }
 
     void OnDisable()
@@ -63,6 +71,8 @@ public class UIButton : MonoBehaviour
     {
         eventTrigger.RemoveTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
         eventTrigger.RemoveTriggerListener(EventTriggerType.PointerExit, PointerExit);
+        eventTrigger.RemoveTriggerListener(EventTriggerType.Select, PointerEnter);
+        eventTrigger.RemoveTriggerListener(EventTriggerType.Deselect, PointerExit);
     }
 
     void OnValidateCall()
@@ -77,9 +87,9 @@ public class UIButton : MonoBehaviour
 
     public void ClickedAnim()
     {
-        if (TryGetComponent(out FocusHighlight focusHighlight))
+        if (deactivateHighlightOnSelect)
         {
-            focusHighlight.DefocusObject(null);
+            TryDehighlight();
         }
 
         scaler.localScale = Vector3.one;
@@ -94,6 +104,13 @@ public class UIButton : MonoBehaviour
         scaleRoutine = StartCoroutine(ScaleAnim());
 
         SoundManager.Instance.PlaySound(onClickSFX);
+    }
+
+    void TryDehighlight()
+    {
+        if (!TryGetComponent(out FocusHighlight focusHighlight)) return;
+        
+        focusHighlight.DefocusObject(null);
     }
 
     IEnumerator ScaleAnim()

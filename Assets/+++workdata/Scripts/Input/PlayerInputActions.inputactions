@@ -140,6 +140,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ControllerInput",
+                    "type": "Button",
+                    "id": "28bde325-0b05-4d6d-a0e6-57c872699ba5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -615,6 +624,17 @@
                     "action": "Archive",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "e918b48c-6753-4452-aa08-8d06c4b5121a",
+                    "path": "<Gamepad>/*",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ControllerInput",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },

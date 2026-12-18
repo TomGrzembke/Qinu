@@ -684,6 +684,10 @@ PrefabInstance:
       value: 0.83
       objectReference: {fileID: 0}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: highlightObject
+      value: 
+      objectReference: {fileID: 242544566}
+    - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: additionalSettings
       value: 1
       objectReference: {fileID: 0}
@@ -2104,6 +2108,10 @@ PrefabInstance:
       value: 0.83
       objectReference: {fileID: 0}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: highlightObject
+      value: 
+      objectReference: {fileID: 627196425}
+    - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: additionalSettings
       value: 1
       objectReference: {fileID: 0}
@@ -2226,6 +2234,11 @@ RectTransform:
 --- !u!1 &627196425 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3363029205417664863, guid: cfc23da46d94575428c43267177eb966, type: 3}
+  m_PrefabInstance: {fileID: 627196422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!222 &627196426 stripped
+CanvasRenderer:
+  m_CorrespondingSourceObject: {fileID: 5958309002229359800, guid: cfc23da46d94575428c43267177eb966, type: 3}
   m_PrefabInstance: {fileID: 627196422}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &627196429 stripped
@@ -5192,6 +5205,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 1456376861}
+--- !u!222 &1456376861 stripped
+CanvasRenderer:
+  m_CorrespondingSourceObject: {fileID: 1375440747529665005, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+  m_PrefabInstance: {fileID: 1456376856}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1481268323
 GameObject:
   m_ObjectHideFlags: 0
@@ -7019,6 +7038,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 627196426}
 --- !u!114 &2131651262 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
@@ -10665,10 +10685,18 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 3363029205417664863, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: scaleHover
       value: 0.83
       objectReference: {fileID: 0}
+    - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
+      propertyPath: highlightObject
+      value: 
+      objectReference: {fileID: 5436345793658181781}
     - target: {fileID: 4954851375121333377, guid: cfc23da46d94575428c43267177eb966, type: 3}
       propertyPath: additionalSettings
       value: 1

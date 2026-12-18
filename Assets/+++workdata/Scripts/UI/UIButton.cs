@@ -20,7 +20,6 @@ public class UIButton : MonoBehaviour
     [SerializeField] Transform scaler;
     [SerializeField] TextMeshProUGUI textComponent;
     [SerializeField] Button button;
-    [SerializeField] GameObject highlightObject;
     [SerializeField] EventTrigger eventTrigger;
 
     const string BUTTON_NAME_SYNTAX = "[Button]";
@@ -35,7 +34,6 @@ public class UIButton : MonoBehaviour
     void Awake()
     {
         OnValidateCall();
-        DefocusObject(null);
     }
 
     void Start()
@@ -44,10 +42,8 @@ public class UIButton : MonoBehaviour
         button.onClick.AddListener(ClickedAnim);
 
         RemoveTriggerListeners();
-        AddTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
-        AddTriggerListener(EventTriggerType.PointerExit, PointerExit);
-        AddTriggerListener(EventTriggerType.Select, FocusObject);
-        AddTriggerListener(EventTriggerType.Deselect, DefocusObject);
+        eventTrigger.AddTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
+        eventTrigger.AddTriggerListener(EventTriggerType.PointerExit, PointerExit);
     }
 
     void OnDisable()
@@ -65,10 +61,8 @@ public class UIButton : MonoBehaviour
 
     void RemoveTriggerListeners()
     {
-        RemoveTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
-        RemoveTriggerListener(EventTriggerType.PointerExit, PointerExit);
-        RemoveTriggerListener(EventTriggerType.Select, FocusObject);
-        RemoveTriggerListener(EventTriggerType.Deselect, DefocusObject);
+        eventTrigger.RemoveTriggerListener(EventTriggerType.PointerEnter, PointerEnter);
+        eventTrigger.RemoveTriggerListener(EventTriggerType.PointerExit, PointerExit);
     }
 
     void OnValidateCall()
@@ -83,7 +77,10 @@ public class UIButton : MonoBehaviour
 
     public void ClickedAnim()
     {
-        DefocusObject(null);
+        if (TryGetComponent(out FocusHighlight focusHighlight))
+        {
+            focusHighlight.DefocusObject(null);
+        }
 
         scaler.localScale = Vector3.one;
 
@@ -128,20 +125,6 @@ public class UIButton : MonoBehaviour
     void PointerExit(BaseEventData _data)
     {
         OnHover(false);
-    }
-
-    void FocusObject(BaseEventData _data)
-    {
-        if(highlightObject == null) return;
-        
-        highlightObject.SetActive(true);
-    }
-
-    void DefocusObject(BaseEventData _data)
-    {
-        if(highlightObject == null) return;
-
-        highlightObject.SetActive(false);
     }
 
     public void OnHover(bool condition)
@@ -201,24 +184,5 @@ public class UIButton : MonoBehaviour
         }
 
         RefreshHoverScale();
-    }
-
-    void AddTriggerListener(EventTriggerType type, UnityAction<BaseEventData> callback)
-    {
-        EventTrigger.Entry entry = eventTrigger.triggers.Find(e => e.eventID == type);
-
-        if (entry == null)
-        {
-            entry = new EventTrigger.Entry { eventID = type };
-            eventTrigger.triggers.Add(entry);
-        }
-
-        entry.callback.AddListener(callback);
-    }
-
-    void RemoveTriggerListener(EventTriggerType type, UnityAction<BaseEventData> callback)
-    {
-        EventTrigger.Entry entry = eventTrigger.triggers.Find(e => e.eventID == type);
-        entry?.callback.RemoveListener(callback);
     }
 }

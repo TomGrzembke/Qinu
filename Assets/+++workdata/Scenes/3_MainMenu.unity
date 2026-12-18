@@ -429,6 +429,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3237137991316426266, guid: 4e23733720ec4d147bbd83809ec03b71, type: 3}
   m_PrefabInstance: {fileID: 167789443}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &183952010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1243903614562065424, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+  m_PrefabInstance: {fileID: 3005864090911420276}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &242717305
 GameObject:
   m_ObjectHideFlags: 0
@@ -2905,6 +2910,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1061651059}
   m_CullTransparentMesh: 1
+--- !u!222 &1120657642 stripped
+CanvasRenderer:
+  m_CorrespondingSourceObject: {fileID: 9190997800466730387, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+  m_PrefabInstance: {fileID: 3005864090911420276}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1128141656
 GameObject:
   m_ObjectHideFlags: 0
@@ -4907,6 +4917,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Quit
       objectReference: {fileID: 0}
+    - target: {fileID: 3837036588515624434, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 145
+      objectReference: {fileID: 0}
     - target: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_Name
       value: '[Button] Quit'
@@ -5483,12 +5497,25 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8180656568613750140, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
   m_PrefabInstance: {fileID: 3005864090911420276}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 183952010}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &2026933066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183952010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 1120657642}
 --- !u!1 &2036424973
 GameObject:
   m_ObjectHideFlags: 0
@@ -6025,7 +6052,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 290572673360922654, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 6.57
+      value: 6.5700073
       objectReference: {fileID: 0}
     - target: {fileID: 290572673360922654, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -6047,25 +6074,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Settings
       objectReference: {fileID: 0}
-    - target: {fileID: 2275614134707254164, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
-      propertyPath: m_AnchorMax.x
+    - target: {fileID: 1959562410496310568, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_Name
+      value: '[Activator] Slider'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1959562410496310568, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2275614134707254164, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.525
+      objectReference: {fileID: 0}
+    - target: {fileID: 2275614134707254164, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2629258252708160416, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.525
       objectReference: {fileID: 0}
     - target: {fileID: 2629258252708160416, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2629258252708160416, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.525
       objectReference: {fileID: 0}
     - target: {fileID: 2642538501001414271, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -6101,27 +6136,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4212956644660831316, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.18918918
       objectReference: {fileID: 0}
     - target: {fileID: 4212956644660831316, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4212956644660831316, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.18918918
       objectReference: {fileID: 0}
     - target: {fileID: 4886707082209385775, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.18918918
       objectReference: {fileID: 0}
     - target: {fileID: 4886707082209385775, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5462618154405391114, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 5564904126451717224, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_text
       value: Sick Version!!
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005488936563197970, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      propertyPath: m_Alpha
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6045920462766924455, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_Pivot.x
@@ -6205,23 +6248,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6763139999697705691, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.525
       objectReference: {fileID: 0}
     - target: {fileID: 6763139999697705691, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7364200625980951279, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.525
       objectReference: {fileID: 0}
     - target: {fileID: 7364200625980951279, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7364200625980951279, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.525
       objectReference: {fileID: 0}
     - target: {fileID: 7413993458019954480, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -6279,10 +6322,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -57.079967
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6005488936563197970, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1243903614562065424, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 2026933066}
     - targetCorrespondingSourceObject: {fileID: 3880445229727635684, guid: 9d73bad2836489c47ac0b90986779bd6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2024197293}
@@ -6974,6 +7021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 0}
 --- !u!225 &7863068386958069379
 CanvasGroup:
   m_ObjectHideFlags: 0

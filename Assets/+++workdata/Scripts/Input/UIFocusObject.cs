@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class UIFocusObject : MonoBehaviour
 {
+    [SerializeField] CanvasRenderer objectRenderer;
+
     void OnEnable()
     {
         Select();
@@ -12,8 +14,8 @@ public class UIFocusObject : MonoBehaviour
 
     public void Select()
     {
-        if(!gameObject.activeInHierarchy) return;
-        
+        if (!gameObject.activeInHierarchy) return;
+
         StartCoroutine(SelectRoutine());
     }
 
@@ -21,9 +23,15 @@ public class UIFocusObject : MonoBehaviour
     {
         yield return null;
 
-        if (EventSystem.current == null) yield break;
-        if (!gameObject.TryGetComponent<Selectable>(out var selectable)) yield break;
-        if (!selectable.interactable) yield break;
+        TrySelect();
+    }
+
+    void TrySelect()
+    {
+        if (EventSystem.current == null) return;
+        if (!gameObject.TryGetComponent<Selectable>(out var selectable)) return;
+        if (!selectable.interactable) return;
+        if (objectRenderer != null && Mathf.Approximately(objectRenderer.GetInheritedAlpha(), 0)) return;
 
         EventSystem.current.SetSelectedGameObject(gameObject);
     }

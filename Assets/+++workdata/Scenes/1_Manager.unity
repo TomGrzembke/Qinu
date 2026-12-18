@@ -549,7 +549,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
-      insertIndex: 3
+      insertIndex: 1
+      addedObject: {fileID: 177787352}
+    - targetCorrespondingSourceObject: {fileID: 4301061276586888735, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      insertIndex: 4
       addedObject: {fileID: 177787351}
   m_SourcePrefab: {fileID: 100100000, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
 --- !u!224 &177787347 stripped
@@ -597,6 +600,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScrollDelegator
   parentScrollRect: {fileID: 769068490}
+--- !u!114 &177787352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177787349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 675430457}
 --- !u!114 &214995937 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4021444244004580448, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
@@ -1104,6 +1120,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 607047513}
   m_CullTransparentMesh: 1
+--- !u!222 &622212487 stripped
+CanvasRenderer:
+  m_CorrespondingSourceObject: {fileID: 605663876342312654, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+  m_PrefabInstance: {fileID: 288819417797733416}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &623190883 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4389497336155028085, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
@@ -1236,6 +1257,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 665169666}
   m_CullTransparentMesh: 1
+--- !u!222 &675430457 stripped
+CanvasRenderer:
+  m_CorrespondingSourceObject: {fileID: 1375440747529665005, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+  m_PrefabInstance: {fileID: 177787346}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &692519616 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 875616893485141678, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
@@ -1618,6 +1644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 622212487}
 --- !u!1 &975052924
 GameObject:
   m_ObjectHideFlags: 0
@@ -1843,6 +1870,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
+  objectRenderer: {fileID: 1197208342}
 --- !u!1 &1166766557
 GameObject:
   m_ObjectHideFlags: 0
@@ -2038,6 +2066,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundWillPlayerEvery: 2
   randomspeakRange: 1
+--- !u!222 &1197208342 stripped
+CanvasRenderer:
+  m_CorrespondingSourceObject: {fileID: 5357716869233363155, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+  m_PrefabInstance: {fileID: 288819417797733416}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1276738476
 GameObject:
   m_ObjectHideFlags: 0
@@ -4860,10 +4893,7 @@ PrefabInstance:
       insertIndex: 1
       addedObject: {fileID: 1050110997}
     - targetCorrespondingSourceObject: {fileID: 4343662930401426917, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 288819417797733434}
-    - targetCorrespondingSourceObject: {fileID: 4343662930401426917, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
-      insertIndex: 4
+      insertIndex: 3
       addedObject: {fileID: 288819417797733421}
     - targetCorrespondingSourceObject: {fileID: 2292183586272533126, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       insertIndex: 2
@@ -4938,18 +4968,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa484b69962e4d64ba5fe5dd3c6cb1f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &288819417797733434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 288819417797733419}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55d9dae9f994d8b44b962e98d780bd94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIFocusObject
 --- !u!225 &743323638679807577
 CanvasGroup:
   m_ObjectHideFlags: 0

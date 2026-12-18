@@ -1540,7 +1540,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3552076376065082222, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
   m_PrefabInstance: {fileID: 288819417797733416}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1168668260}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
@@ -2187,6 +2187,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1180918134}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1168668260 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6586219024716516543, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+  m_PrefabInstance: {fileID: 288819417797733416}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1168668263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168668260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5b94d9277c29d48a75a5b2d2692c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollRectAutoScroll
+  scrollRect: {fileID: 769068490}
+  scrollSpeed: 12
+  padding: 16
 --- !u!1 &1180918132
 GameObject:
   m_ObjectHideFlags: 0
@@ -3355,6 +3375,10 @@ PrefabInstance:
       propertyPath: buttonName
       value: Toggle BG Tint
       objectReference: {fileID: 0}
+    - target: {fileID: 8797758411863212267, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
+      propertyPath: deactivateHighlightOnSelect
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9021846606656189351, guid: a097cec3320ddfb4488249c34efdb9db, type: 3}
       propertyPath: m_Name
       value: '[Text] Toggle BG Tint'
@@ -4368,11 +4392,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2353762870347570061, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0.50000006
       objectReference: {fileID: 0}
     - target: {fileID: 2353762870347570061, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.6040513
+      value: 0.10405139
       objectReference: {fileID: 0}
     - target: {fileID: 2399933037915284591, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_SizeDelta.y
@@ -4380,7 +4404,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2399933037915284591, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -542.1418
+      value: -0.000061035156
       objectReference: {fileID: 0}
     - target: {fileID: 2589338638249825560, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4710,6 +4734,18 @@ PrefabInstance:
       propertyPath: m_Value
       value: 1.0000013
       objectReference: {fileID: 0}
+    - target: {fileID: 4966948280725508257, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4966948280725508257, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4966948280725508257, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5489769803047317796, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.33333334
@@ -4896,11 +4932,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7832819094392420729, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8098860736301860826, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164483910410632377, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164483910410632377, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164483910410632377, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8251487841232471000, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       propertyPath: m_AnchorMax.y
@@ -5181,6 +5229,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2636206025106610512, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       insertIndex: 1
       addedObject: {fileID: 1050110997}
+    - targetCorrespondingSourceObject: {fileID: 6586219024716516543, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 1168668263}
     - targetCorrespondingSourceObject: {fileID: 4343662930401426917, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       insertIndex: 3
       addedObject: {fileID: 288819417797733421}

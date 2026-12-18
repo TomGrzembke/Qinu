@@ -15,6 +15,7 @@ public class InputManager : MonoBehaviour
     [field: SerializeField] public InputAction RightClickAction { get; private set; }
     [field: SerializeField] public InputAction Ability0Action { get; private set; }
     [field: SerializeField] public InputAction AnyControllerInput { get; private set; }
+    [field: SerializeField] public InputAction UIMove { get; private set; }
 
 
     [Header("Cursor Confinement settings")]
@@ -91,6 +92,8 @@ public class InputManager : MonoBehaviour
 
         LeftclickAction = input.Player.LeftClick;
         AnyControllerInput = input.Player.ControllerInput;
+        UIMove = input.UserInterface.UIMove;
+
         LeftclickAction.performed += ctx => SetLeftClickPressed(true);
         LeftclickAction.canceled += ctx => SetLeftClickPressed(false);
 

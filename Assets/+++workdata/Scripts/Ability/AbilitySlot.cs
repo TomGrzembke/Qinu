@@ -18,6 +18,7 @@ public class AbilitySlot : MonoBehaviour
     [SerializeField] bool blockedByText = false;
     [SerializeField] bool blockedByAbilitySelect = false;
     [SerializeField] bool blockedByCage = false;
+    [SerializeField] bool blockedByPause = false;
 
     [Header("References")]
     public GameObject CurrentAbilityPrefab => currentAbilityPrefab;
@@ -171,7 +172,7 @@ public class AbilitySlot : MonoBehaviour
 
     public void ExecuteButton(bool performed)
     {
-        if(!InputManager.Instance.GetUsedTouch()) return;
+        if (!InputManager.Instance.GetUsedTouch()) return;
         Execute();
     }
 
@@ -208,7 +209,9 @@ public class AbilitySlot : MonoBehaviour
 
     bool IsBlocked()
     {
-        if (!blockedByUI && !blockedByText) return false;
+        if (!blockedByUI && !blockedByText && !blockedByPause && !blockedByAbilitySelect) return false;
+        
+        if (blockedByPause && PauseManager.Instance.Paused) return true;
 
         var hasRewardWindow = RewardWindow.Instance;
         if (blockedByAbilitySelect && hasRewardWindow && RewardWindow.Instance.InAbilitySelect) return true;
@@ -223,7 +226,7 @@ public class AbilitySlot : MonoBehaviour
             return false;
         }
 
-        if(blockedByCage && MinigameManager.Instance.IsCageActive) return true;
+        if (blockedByCage && MinigameManager.Instance.IsCageActive) return true;
 
         if (blockedByText && inDialogue) return true;
         if (blockedByTyping && isTyping) return true;

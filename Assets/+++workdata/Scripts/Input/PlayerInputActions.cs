@@ -855,6 +855,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Back"",
+                    ""type"": ""Button"",
+                    ""id"": ""577ace59-8982-4e12-b37d-a94c98a6b0c8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -956,6 +965,39 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""UIMove"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5b1f4c2d-0f18-4892-9c7b-a85705164460"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Back"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""47f6e8ab-9327-47b3-99ee-c8f0d5ba868b"",
+                    ""path"": ""<XInputController>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Back"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""681c9ac5-c408-4027-b647-31222f1065d6"",
+                    ""path"": ""<WebGLGamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Back"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -984,6 +1026,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_UserInterface = asset.FindActionMap("UserInterface", throwIfNotFound: true);
         m_UserInterface_SkillTree = m_UserInterface.FindAction("SkillTree", throwIfNotFound: true);
         m_UserInterface_UIMove = m_UserInterface.FindAction("UIMove", throwIfNotFound: true);
+        m_UserInterface_Back = m_UserInterface.FindAction("Back", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
@@ -1328,6 +1371,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private List<IUserInterfaceActions> m_UserInterfaceActionsCallbackInterfaces = new List<IUserInterfaceActions>();
     private readonly InputAction m_UserInterface_SkillTree;
     private readonly InputAction m_UserInterface_UIMove;
+    private readonly InputAction m_UserInterface_Back;
     /// <summary>
     /// Provides access to input actions defined in input action map "UserInterface".
     /// </summary>
@@ -1347,6 +1391,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "UserInterface/UIMove".
         /// </summary>
         public InputAction @UIMove => m_Wrapper.m_UserInterface_UIMove;
+        /// <summary>
+        /// Provides access to the underlying input action "UserInterface/Back".
+        /// </summary>
+        public InputAction @Back => m_Wrapper.m_UserInterface_Back;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1379,6 +1427,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @UIMove.started += instance.OnUIMove;
             @UIMove.performed += instance.OnUIMove;
             @UIMove.canceled += instance.OnUIMove;
+            @Back.started += instance.OnBack;
+            @Back.performed += instance.OnBack;
+            @Back.canceled += instance.OnBack;
         }
 
         /// <summary>
@@ -1396,6 +1447,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @UIMove.started -= instance.OnUIMove;
             @UIMove.performed -= instance.OnUIMove;
             @UIMove.canceled -= instance.OnUIMove;
+            @Back.started -= instance.OnBack;
+            @Back.performed -= instance.OnBack;
+            @Back.canceled -= instance.OnBack;
         }
 
         /// <summary>
@@ -1570,5 +1624,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnUIMove(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Back" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBack(InputAction.CallbackContext context);
     }
 }

@@ -10,6 +10,7 @@ public class GameStateManager : MonoBehaviour
     public static GameStateManager Instance { get; private set; }
 
     Coroutine resetRoutine;
+    Coroutine gameLoadRoutine;
 
     void Awake()
     {
@@ -20,7 +21,9 @@ public class GameStateManager : MonoBehaviour
 
     public void StartGame()
     {
-        StartCoroutine(LoadScenesCoroutine((int)Scenes.MainMenu, GetSceneID(introScene)));
+        if(gameLoadRoutine != null) return;
+
+        gameLoadRoutine = StartCoroutine(LoadScenesCoroutine((int)Scenes.MainMenu, GetSceneID(introScene)));
     }
 
     public void ResetGame()
@@ -61,9 +64,11 @@ public class GameStateManager : MonoBehaviour
     {
         yield return null;
         ShowLoadScreen(true);
+        yield return null;
         yield return SceneLoader.Instance.LoadSceneViaIndex(newScene);
         yield return SceneLoader.Instance.UnloadSceneViaIndex(oldScene);
         ShowLoadScreen(false);
+        gameLoadRoutine = null;
     }
 
     IEnumerator RestartGameCoroutine()

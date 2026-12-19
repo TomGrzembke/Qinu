@@ -51,10 +51,10 @@ public class PauseManager : MonoBehaviour
 
     public void PauseLogic(bool _paused)
     {
+        if (SceneLoader.IsSceneLoaded("3_MainMenu")) return;
+
         if(_paused == paused) return;
         paused = _paused;
-
-        if (paused && SceneLoader.IsSceneLoaded("3_MainMenu")) return;
 
         TimeScaler.Instance.SetPaused(paused); //Could slowmow blend this 
 

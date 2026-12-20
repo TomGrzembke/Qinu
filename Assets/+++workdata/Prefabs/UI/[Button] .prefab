@@ -133,6 +133,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FocusHighlight
   highlightObject: {fileID: 6597064298432065639}
   eventTrigger: {fileID: 5184902436081512420}
+  gamepadOnly: 1
 --- !u!114 &8797758411863212267
 MonoBehaviour:
   m_ObjectHideFlags: 0

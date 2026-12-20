@@ -32,12 +32,19 @@ public class ControllerMenuCursor : MonoBehaviour
     {
         InputManager.Instance.SubscribeTo(OnSelectPerformed, InputManager.Instance.LeftclickAction);
         InputType.Instance.OnLastInputChanged += HandleInputChanged;
+
+        EventSystem.current.sendNavigationEvents = false;
     }
 
     void OnDisable()
     {
         InputManager.Instance.DesubscribeTo(OnSelectPerformed, InputManager.Instance.LeftclickAction);
         InputType.Instance.OnLastInputChanged -= HandleInputChanged;
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.sendNavigationEvents = true;
+        }
     }
 
     void HandleInputChanged(InputType.LastInputType inputType, InputDevice device)
@@ -82,46 +89,28 @@ public class ControllerMenuCursor : MonoBehaviour
         List<RaycastResult> results = new();
         EventSystem.current.RaycastAll(pointerData, results);
 
-        Selectable hitButton = null;
+        Selectable hitSelectable = null;
         foreach (RaycastResult result in results)
         {
-            hitButton = result.gameObject.GetComponentInParent<Selectable>();
-            if (hitButton != null && hitButton.interactable) break;
+            hitSelectable = result.gameObject.GetComponentInParent<Selectable>();
+            if (hitSelectable != null && hitSelectable.interactable) break;
         }
 
-        var hasHoverObject = cachedHoveredObject != null;
-        if (!hasHoverObject)
+        if (cachedHoveredObject == null)
         {
             clickPerformed = false;
         }
 
-        if (hitButton != cachedHoveredObject)
+        if(hitSelectable == null)
         {
-            SetButtonNavigation(cachedHoveredObject, Navigation.Mode.Automatic);
+            clickPerformed = false;
+        }
 
-            var cachedSlider = cachedHoveredObject as Slider;
-            if (cachedSlider != null)
-            {
-                EventSystem.current.sendNavigationEvents = true;
-            }
+        if (hitSelectable != cachedHoveredObject)
+        {
+            cachedHoveredObject = hitSelectable;
 
-            cachedHoveredObject = hitButton;
-            SetButtonNavigation(cachedHoveredObject, Navigation.Mode.None);
-
-
-            cachedSlider = cachedHoveredObject as Slider;
-            if (cachedSlider != null)
-            {
-                EventSystem.current.sendNavigationEvents = false;
-            }
-
-            hasHoverObject = cachedHoveredObject != null;
-            if (!hasHoverObject)
-            {
-                clickPerformed = false;
-            }
-
-            EventSystem.current.SetSelectedGameObject(hasHoverObject ? cachedHoveredObject.gameObject : null);
+            EventSystem.current.SetSelectedGameObject(cachedHoveredObject != null ? cachedHoveredObject.gameObject : null);
         }
     }
 
@@ -145,13 +134,6 @@ public class ControllerMenuCursor : MonoBehaviour
         if (hoveredSlider == null) return;
 
         UpdateSliderFromScreenPosition(hoveredSlider, GetScreenPosition());
-    }
-
-    void SetButtonNavigation(Selectable button, Navigation.Mode newMode)
-    {
-        if (button == null) return;
-
-        button.navigation = new Navigation { mode = newMode };
     }
 
     void UpdateSliderFromScreenPosition(Slider slider, Vector2 screenPos)

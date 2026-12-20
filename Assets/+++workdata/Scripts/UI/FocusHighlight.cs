@@ -6,6 +6,7 @@ public class FocusHighlight : MonoBehaviour
 {
     [SerializeField] GameObject highlightObject;
     [SerializeField] EventTrigger eventTrigger;
+    [SerializeField] bool gamepadOnly = true;
 
     void Awake()
     {
@@ -27,7 +28,7 @@ public class FocusHighlight : MonoBehaviour
     public void FocusObject(BaseEventData _data)
     {
         if (highlightObject == null) return;
-        if(Gamepad.all.Count <= 0) return;
+        if(gamepadOnly && Gamepad.all.Count <= 0) return;
 
         highlightObject.SetActive(true);
     }

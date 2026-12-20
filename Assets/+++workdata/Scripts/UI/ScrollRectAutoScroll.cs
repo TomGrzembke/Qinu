@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -9,9 +10,12 @@ public class ScrollRectAutoScroll : MonoBehaviour
     [SerializeField] ScrollRect scrollRect;
     [SerializeField] float scrollSpeed = 12f;
     [SerializeField] float padding = 16f;
+    [SerializeField] float afterInputFollowTime = 1.2f;
 
     RectTransform content;
     RectTransform viewport;
+    Coroutine moveAlongRoutine;
+    Coroutine stopMoveAlongRoutine;
 
     void Awake()
     {
@@ -23,22 +27,68 @@ public class ScrollRectAutoScroll : MonoBehaviour
         content = scrollRect.content;
         viewport = scrollRect.viewport != null ? scrollRect.viewport : scrollRect.GetComponent<RectTransform>();
 
-        //InputManager.Instance.SubscribeTo(TryMoveAlong, InputManager.Instance.UIMove); //ToDo: Convert this to use Coroutine mimicingnthe current update behavior
+        InputManager.Instance.SubscribeTo(StartMoveAlong, InputManager.Instance.UIMove);
     }
 
     void OnDestroy()
     {
-        InputManager.Instance.DesubscribeTo(TryMoveAlong, InputManager.Instance.UIMove);
+        InputManager.Instance.DesubscribeTo(StartMoveAlong, InputManager.Instance.UIMove);
     }
 
-    void Update()
+    void StartMoveAlong(InputAction.CallbackContext ctx)
     {
-        TryMoveAlong(new InputAction.CallbackContext());
+        if (ctx.action == null) return;
+
+        StartMoveAlong(ctx.performed);
     }
 
-    void TryMoveAlong(InputAction.CallbackContext ctx)
+    void StartMoveAlong(bool condition)
     {
-        //if(!ctx.performed) return;
+        if (!gameObject.activeInHierarchy) return;
+
+        if (condition)
+        {
+            StopMoveAlong();
+            moveAlongRoutine = StartCoroutine(MoveAlongRoutine());
+        }
+        else
+        {
+            if (stopMoveAlongRoutine != null)
+            {
+                StopCoroutine(stopMoveAlongRoutine);
+            }
+            
+            stopMoveAlongRoutine = StartCoroutine(StopMoveAlongRoutine());
+        }
+    }
+
+    void StopMoveAlong()
+    {
+        if (moveAlongRoutine == null) return;
+
+        StopCoroutine(moveAlongRoutine);
+    }
+
+    IEnumerator MoveAlongRoutine()
+    {
+        while (true)
+        {
+            TryMoveAlong();
+            if (!gameObject.activeInHierarchy) yield break;
+
+            yield return null;
+        }
+    }
+
+    IEnumerator StopMoveAlongRoutine()
+    {
+        yield return new WaitForSecondsRealtime(afterInputFollowTime);
+
+        StopMoveAlong();
+    }
+
+    void TryMoveAlong()
+    {
         if (!scrollRect) return;
         if (!content) return;
         if (!viewport) return;
@@ -48,8 +98,7 @@ public class ScrollRectAutoScroll : MonoBehaviour
         if (selected == null) return;
         if (!selected.transform.IsChildOf(content)) return;
 
-        RectTransform targetRect = selected.GetComponent<RectTransform>();
-        if (targetRect == null) return;
+        if (!selected.TryGetComponent<RectTransform>(out var targetRect)) return;
 
         EnsureTargetVisible(targetRect);
     }
@@ -86,9 +135,9 @@ public class ScrollRectAutoScroll : MonoBehaviour
         if (Mathf.Approximately(offsetY, 0f)) return;
 
         Vector2 currentPos = content.anchoredPosition;
-        Vector2 desiredPos = new (currentPos.x, currentPos.y + offsetY);
+        Vector2 desiredPos = new(currentPos.x, currentPos.y + offsetY);
 
-       // content.anchoredPosition = desiredPos;
+        // content.anchoredPosition = desiredPos;
         content.anchoredPosition = Vector2.Lerp(currentPos, desiredPos, Time.unscaledDeltaTime * scrollSpeed);
     }
 }

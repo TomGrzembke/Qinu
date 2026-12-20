@@ -1369,6 +1369,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FocusHighlight
   highlightObject: {fileID: 659388394}
   eventTrigger: {fileID: 664447430}
+  gamepadOnly: 1
 --- !u!1 &665169666
 GameObject:
   m_ObjectHideFlags: 0
@@ -1690,6 +1691,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FitWorldCanvasToCamera
   matchHeight: 1
+--- !u!1 &829240817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4277938335991408603, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+  m_PrefabInstance: {fileID: 288819417797733416}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &829240823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829240817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84763c3604674db4faf4869d1b40f183, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollDelegator
+  parentScrollRect: {fileID: 769068490}
 --- !u!1 &852198530
 GameObject:
   m_ObjectHideFlags: 0
@@ -3070,6 +3089,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1570237331}
   m_CullTransparentMesh: 1
+--- !u!1 &1599723557 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1080439217823173571, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+  m_PrefabInstance: {fileID: 288819417797733416}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1599723563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599723557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84763c3604674db4faf4869d1b40f183, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollDelegator
+  parentScrollRect: {fileID: 769068490}
 --- !u!1001 &1663140707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3817,6 +3854,7 @@ GameObject:
   - component: {fileID: 1921040844}
   - component: {fileID: 1921040847}
   - component: {fileID: 1921040846}
+  - component: {fileID: 1921040848}
   m_Layer: 6
   m_Name: '[Toggle] ExhibitMode'
   m_TagString: Untagged
@@ -3934,6 +3972,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FocusHighlight
   highlightObject: {fileID: 73564571}
   eventTrigger: {fileID: 1921040846}
+  gamepadOnly: 1
+--- !u!114 &1921040848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921040842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84763c3604674db4faf4869d1b40f183, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollDelegator
+  parentScrollRect: {fileID: 769068490}
 --- !u!114 &2008587392 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3986101540148516746, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
@@ -5197,6 +5249,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2292183586272533126, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       insertIndex: 2
       addedObject: {fileID: 288819417797733420}
+    - targetCorrespondingSourceObject: {fileID: 1080439217823173571, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1599723563}
+    - targetCorrespondingSourceObject: {fileID: 4277938335991408603, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 829240823}
     - targetCorrespondingSourceObject: {fileID: 3003972206892436314, guid: 8343872d6ce7c1549be5a39d471d7c36, type: 3}
       insertIndex: -1
       addedObject: {fileID: 664447431}

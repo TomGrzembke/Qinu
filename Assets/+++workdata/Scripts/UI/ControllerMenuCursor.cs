@@ -12,6 +12,8 @@ public class ControllerMenuCursor : MonoBehaviour
     Selectable cachedHoveredObject;
     Camera mainCam;
     bool clickPerformed;
+    readonly List<RaycastResult> hitResults = new();
+
 
     void Awake()
     {
@@ -86,25 +88,18 @@ public class ControllerMenuCursor : MonoBehaviour
             position = screenPos
         };
 
-        List<RaycastResult> results = new();
-        EventSystem.current.RaycastAll(pointerData, results);
+        hitResults.Clear();
+        EventSystem.current.RaycastAll(pointerData, hitResults);
 
         Selectable hitSelectable = null;
-        foreach (RaycastResult result in results)
+
+        foreach (RaycastResult result in hitResults)
         {
             hitSelectable = result.gameObject.GetComponentInParent<Selectable>();
             if (hitSelectable != null && hitSelectable.interactable) break;
         }
 
-        if (cachedHoveredObject == null)
-        {
-            clickPerformed = false;
-        }
-
-        if(hitSelectable == null)
-        {
-            clickPerformed = false;
-        }
+        TryDeselect(hitSelectable);
 
         if (hitSelectable != cachedHoveredObject)
         {
@@ -112,6 +107,24 @@ public class ControllerMenuCursor : MonoBehaviour
 
             EventSystem.current.SetSelectedGameObject(cachedHoveredObject != null ? cachedHoveredObject.gameObject : null);
         }
+    }
+
+    bool TryDeselect(Selectable hitSelectable)
+    {
+        if (cachedHoveredObject == null)
+        {
+            clickPerformed = false;
+            return true;
+        }
+
+        if (hitSelectable == null)
+        {
+            clickPerformed = false;
+            return true;
+        }
+
+        return false;
+
     }
 
     void OnSelectPerformed(InputAction.CallbackContext ctx)
@@ -138,13 +151,9 @@ public class ControllerMenuCursor : MonoBehaviour
 
     void UpdateSliderFromScreenPosition(Slider slider, Vector2 screenPos)
     {
-        RectTransform targetRect = slider.GetComponent<RectTransform>();
-        if (targetRect == null) return;
+        if (!slider.TryGetComponent<RectTransform>(out var targetRect)) return;
 
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(targetRect, screenPos, mainCam, out Vector2 localPoint))
-        {
-            return;
-        }
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(targetRect, screenPos, mainCam, out Vector2 localPoint)) return;
 
         Rect rect = targetRect.rect;
         var normalized = slider.direction switch

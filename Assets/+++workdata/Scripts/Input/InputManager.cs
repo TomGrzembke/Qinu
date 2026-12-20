@@ -9,13 +9,13 @@ public class InputManager : MonoBehaviour
     [field: SerializeField] public Vector2 MousePos { get; private set; }
     [field: SerializeField] public Vector2 MouseDelta { get; private set; }
     [field: SerializeField] public Vector2 MovementVec { get; private set; }
-    [field: SerializeField] public InputAction MoveAction { get; private set; }
-    [field: SerializeField] public InputAction MousePosAction { get; private set; }
-    [field: SerializeField] public InputAction LeftclickAction { get; private set; }
-    [field: SerializeField] public InputAction RightClickAction { get; private set; }
-    [field: SerializeField] public InputAction Ability0Action { get; private set; }
-    [field: SerializeField] public InputAction AnyControllerInput { get; private set; }
-    [field: SerializeField] public InputAction UIMove { get; private set; }
+    public InputAction MoveAction { get; private set; }
+    public InputAction MousePosAction { get; private set; }
+    public InputAction LeftclickAction { get; private set; }
+    public InputAction RightClickAction { get; private set; }
+    public InputAction Ability0Action { get; private set; }
+    public InputAction AnyControllerInput { get; private set; }
+    public InputAction UIMove { get; private set; }
 
 
     [Header("Cursor Confinement settings")]

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -17,14 +18,33 @@ public class ControllerMenuCursor : MonoBehaviour
         mainCam = Camera.main;
     }
 
+    IEnumerator Start()
+    {
+        yield return null;
+
+        if (InputType.Instance.CurrentInputType != InputType.LastInputType.KeyboardAndMouse)
+        {
+            InputManager.Instance.HideCursor();
+        }
+    }
+
     void OnEnable()
     {
         InputManager.Instance.SubscribeTo(OnSelectPerformed, InputManager.Instance.LeftclickAction);
+        InputType.Instance.OnLastInputChanged += HandleInputChanged;
     }
 
     void OnDisable()
     {
         InputManager.Instance.DesubscribeTo(OnSelectPerformed, InputManager.Instance.LeftclickAction);
+        InputType.Instance.OnLastInputChanged -= HandleInputChanged;
+    }
+
+    void HandleInputChanged(InputType.LastInputType inputType, InputDevice device)
+    {
+        if (inputType == InputType.LastInputType.KeyboardAndMouse) return;
+
+        InputManager.Instance.HideCursor();
     }
 
     void Update()
@@ -53,9 +73,6 @@ public class ControllerMenuCursor : MonoBehaviour
     {
         if (cursorObject == null) return;
         if (EventSystem.current == null) return;
-
-
-        InputManager.Instance.HideCursor();
 
         PointerEventData pointerData = new(EventSystem.current)
         {

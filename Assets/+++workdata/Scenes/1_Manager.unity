@@ -2939,6 +2939,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1554266040}
+  - component: {fileID: 1554266042}
   - component: {fileID: 1554266041}
   m_Layer: 0
   m_Name: Input
@@ -2977,65 +2978,23 @@ MonoBehaviour:
   <MousePos>k__BackingField: {x: 0, y: 0}
   <MouseDelta>k__BackingField: {x: 0, y: 0}
   <MovementVec>k__BackingField: {x: 0, y: 0}
-  <MoveAction>k__BackingField:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 0ce25161-56cd-4aa1-96ff-b0e1afa35bac
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  <MousePosAction>k__BackingField:
-    m_Name: Mouse Pos
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: f831c4fc-8a3d-4d35-b901-e403eb46cf63
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  <LeftclickAction>k__BackingField:
-    m_Name: Leftclick
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 9c975df7-a68c-4ab3-b1f6-065f0ac9070c
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  <RightClickAction>k__BackingField:
-    m_Name: Right Click
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 820ae1f3-06b0-44c6-8516-124cfed8fd7b
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  <Ability0Action>k__BackingField:
-    m_Name: Ability 0
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 363c906a-cee6-42bd-9d28-0c17e77fea96
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
-  <AnyControllerInput>k__BackingField:
-    m_Name: Any Controller Input
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: ad2766d0-9f1d-4d28-960b-37d18cfcbc94
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
   mouseSensitivity: 16
-  controllerSensitivity: 31
-  stickDeadzone: 0.15
+  controllerSensitivity: 29
+  stickDeadzone: 0.17
   edgeThreshold: 50
   virtualMouseYOffset: 3
+--- !u!114 &1554266042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554266039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a58536a024226d428680c614c6bb905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputType
 --- !u!1 &1570237331
 GameObject:
   m_ObjectHideFlags: 0

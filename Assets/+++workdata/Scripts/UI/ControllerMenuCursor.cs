@@ -119,6 +119,7 @@ public class ControllerMenuCursor : MonoBehaviour
         if (hoveredButton == null) return;
 
         hoveredButton.onClick?.Invoke();
+        clickPerformed = false;
     }
 
     void TryHandleSliderClick()
@@ -141,38 +142,20 @@ public class ControllerMenuCursor : MonoBehaviour
         RectTransform targetRect = slider.GetComponent<RectTransform>();
         if (targetRect == null) return;
 
-        Canvas canvas = slider.GetComponentInParent<Canvas>();
-        Camera cam = (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-            ? canvas.worldCamera
-            : null;
-
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(targetRect, screenPos, cam, out Vector2 localPoint))
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(targetRect, screenPos, mainCam, out Vector2 localPoint))
         {
             return;
         }
 
         Rect rect = targetRect.rect;
-        float normalized;
-
-        switch (slider.direction)
+        var normalized = slider.direction switch
         {
-            case Slider.Direction.LeftToRight:
-                normalized = Mathf.InverseLerp(rect.xMin, rect.xMax, localPoint.x);
-                break;
-            case Slider.Direction.RightToLeft:
-                normalized = Mathf.InverseLerp(rect.xMax, rect.xMin, localPoint.x);
-                break;
-            case Slider.Direction.BottomToTop:
-                normalized = Mathf.InverseLerp(rect.yMin, rect.yMax, localPoint.y);
-                break;
-            case Slider.Direction.TopToBottom:
-                normalized = Mathf.InverseLerp(rect.yMax, rect.yMin, localPoint.y);
-                break;
-            default:
-                normalized = Mathf.InverseLerp(rect.xMin, rect.xMax, localPoint.x);
-                break;
-        }
-
+            Slider.Direction.LeftToRight => Mathf.InverseLerp(rect.xMin, rect.xMax, localPoint.x),
+            Slider.Direction.RightToLeft => Mathf.InverseLerp(rect.xMax, rect.xMin, localPoint.x),
+            Slider.Direction.BottomToTop => Mathf.InverseLerp(rect.yMin, rect.yMax, localPoint.y),
+            Slider.Direction.TopToBottom => Mathf.InverseLerp(rect.yMax, rect.yMin, localPoint.y),
+            _ => Mathf.InverseLerp(rect.xMin, rect.xMax, localPoint.x),
+        };
         slider.normalizedValue = Mathf.Clamp01(normalized);
     }
 }

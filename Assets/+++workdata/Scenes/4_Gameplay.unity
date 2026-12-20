@@ -1970,6 +1970,14 @@ PrefabInstance:
       propertyPath: m_text
       value: R
       objectReference: {fileID: 0}
+    - target: {fileID: 5414293729029216155, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7b180b17e4f44b542a1476699bb4720a, type: 3}
+    - target: {fileID: 6483875712444532997, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 111eb32538d3bfd46aed7e53dec891f9, type: 3}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -2054,6 +2062,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Image] Ability (2)'
       objectReference: {fileID: 0}
+    - target: {fileID: 8456639977754188532, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a05c9b7b7a26423418d6922ada4d8505, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5698,6 +5710,14 @@ PrefabInstance:
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5414293729029216155, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0259583764c3ac442bbb40bf1d559b32, type: 3}
+    - target: {fileID: 6483875712444532997, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 5b551afe6a85f6f4e869d2c5f18a0be5, type: 3}
     - target: {fileID: 6823277829427038813, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -5790,6 +5810,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 64.86
       objectReference: {fileID: 0}
+    - target: {fileID: 8456639977754188532, guid: 8700a7813c4f5b247b90a96f35582f3d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 61e88c9b8ca592942b4021068fc80429, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

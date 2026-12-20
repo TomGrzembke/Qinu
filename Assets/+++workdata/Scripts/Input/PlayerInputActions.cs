@@ -305,6 +305,61 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
+                    ""name"": ""2D Vector"",
+                    ""id"": ""6b2a6779-38a3-4963-9c32-f71097ee7002"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""6f1b9815-8738-4d94-aa98-9eb41dac7f05"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/stick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""ff68e711-b842-4960-813b-07ece8d92071"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/stick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""6307efc3-b4c7-4602-a2a8-94ffcc11f26a"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/stick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""b493369f-976f-49fd-afc4-15dc822109e9"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/stick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
                     ""name"": """",
                     ""id"": ""8380cbd8-0bf2-4936-9264-d60d0963515d"",
                     ""path"": ""<Keyboard>/space"",
@@ -363,6 +418,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""b0d161c6-e22f-4bb2-af56-6097862e0b00"",
                     ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""175ca397-1360-431d-95fc-3981a875a649"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/button10"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -493,6 +559,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""46f71c1d-2a3d-4c49-8f03-a74bfd349d6a"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/trigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""fb49f226-b5d1-47e0-b58b-77e07b94e478"",
                     ""path"": ""<Mouse>/position"",
                     ""interactions"": """",
@@ -603,6 +680,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""179f2c1a-888a-4846-a781-fdfa7316d7f7"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/button3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability0"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""372ee11e-4513-4e9b-b132-0e0cebfdb4b8"",
                     ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
@@ -691,6 +779,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""78a46422-cc86-405e-99ed-953d109221bf"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/button4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""ccf0a434-7199-4d93-8d17-edffeff34d75"",
                     ""path"": ""<Keyboard>/3"",
                     ""interactions"": """",
@@ -748,6 +847,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""0b9d4a11-b30d-4105-919a-88fcae024417"",
                     ""path"": ""<WebGLGamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ability2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""43991332-b65a-47df-aa38-5c58bda21354"",
+                    ""path"": ""<HID::Nintendo Wireless Gamepad>/button2"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

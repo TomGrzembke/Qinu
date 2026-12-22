@@ -56,14 +56,14 @@ public class InputType : MonoBehaviour
         if (detectedType == LastInputType.Unknown) return;
         if (detectedType == CurrentInputType && device == LastDevice) return;
 
-
         bool typeChanged = detectedType != CurrentInputType;
         CurrentInputType = detectedType;
         LastDevice = device;
 
-
         if (!typeChanged) return;
 
+        //print(CurrentInputType);
+        //print(LastDevice);
         OnLastInputChanged?.Invoke(CurrentInputType, LastDevice);
     }
 

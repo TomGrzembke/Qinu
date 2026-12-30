@@ -31,7 +31,7 @@ public class MovePlayer : RBGetter
     bool isReturningFromDash;
 
     readonly List<Vector2> cachedDirections = new();
-    readonly Dictionary<Collider2D, Vector2> solidCollisionNormals = new();
+    readonly Dictionary<Collider2D, List<Vector2>> solidCollisionNormals = new();
     readonly Dictionary<Collider2D, float> collisionNormalExpiryTimes = new();
     readonly List<Collider2D> expiredCollisionNormals = new();
 
@@ -208,15 +208,50 @@ public class MovePlayer : RBGetter
 
     Vector2 RemoveWallInwardVelocity(Vector2 velocity)
     {
-        foreach (Vector2 wallNormal in solidCollisionNormals.Values)
-        {
-            float inwardSpeed = Vector2.Dot(velocity, -wallNormal);
-            if (inwardSpeed <= 0f) continue;
+        return ProjectAgainstWallNormals(velocity);
+    }
 
-            velocity += wallNormal * inwardSpeed;
+    Vector2 ProjectAgainstWallNormals(Vector2 vector)
+    {
+        if (solidCollisionNormals.Count == 0) return vector;
+
+        Vector2 bestCandidate = Vector2.zero;
+        float smallestChange = vector.sqrMagnitude;
+
+        if (IsAllowedByWallNormals(vector)) return vector;
+
+        foreach (List<Vector2> colliderNormals in solidCollisionNormals.Values)
+        {
+            foreach (Vector2 wallNormal in colliderNormals)
+            {
+                Vector2 tangent = Vector2.Perpendicular(wallNormal);
+                Vector2 candidate = Vector2.Dot(vector, tangent) * tangent;
+                if (!IsAllowedByWallNormals(candidate)) continue;
+
+                float change = (candidate - vector).sqrMagnitude;
+                if (change >= smallestChange) continue;
+
+                smallestChange = change;
+                bestCandidate = candidate;
+            }
         }
 
-        return velocity;
+        return bestCandidate;
+    }
+
+    bool IsAllowedByWallNormals(Vector2 vector)
+    {
+        const float inwardTolerance = 0.0001f;
+
+        foreach (List<Vector2> colliderNormals in solidCollisionNormals.Values)
+        {
+            foreach (Vector2 wallNormal in colliderNormals)
+            {
+                if (Vector2.Dot(vector, -wallNormal) > inwardTolerance) return false;
+            }
+        }
+
+        return true;
     }
 
     Vector2 GetDesiredVelocity(Vector2 moveDirection)
@@ -250,29 +285,17 @@ public class MovePlayer : RBGetter
 
     void ConstrainVirtualCursor()
     {
-        var cursorDistance = RigidSettings.MaxSpeedDistance;
-        if (cursorDistance <= 0f) return;
+        float maxCursorDistance = RigidSettings.MaxSpeedDistance;
+        if (maxCursorDistance <= 0f) return;
 
         Vector2 playerPosition = transform.position.RemoveZ();
         Vector2 playerToCursor = currentVirtualCursorPosition - playerPosition;
+        float cursorDistance = maxCursorDistance;
 
         if (IsAtWall)
         {
             cursorDistance *= GetWallCursorMultiplier(playerToCursor);
-        }
-
-        if (playerToCursor.sqrMagnitude <= cursorDistance * cursorDistance) return;
-
-        if (IsAtWall)
-        {
-            Vector2 wallNormal = GetRelevantWallNormal(playerToCursor);
-            Vector2 wallTangent = Vector2.Perpendicular(wallNormal).normalized;
-            Vector2 alongWall = Vector2.Dot(playerToCursor, wallTangent) * wallTangent;
-
-            if (!IsVectorNearZero(alongWall))
-            {
-                playerToCursor = alongWall;
-            }
+            playerToCursor = ProjectAgainstWallNormals(playerToCursor);
         }
 
         Vector2 constrainedCursorPosition = playerPosition + Vector2.ClampMagnitude(playerToCursor, cursorDistance);
@@ -281,35 +304,19 @@ public class MovePlayer : RBGetter
         virtualMouseOffset += additiveOffset;
     }
 
-    Vector2 GetRelevantWallNormal(Vector2 playerToCursor)
-    {
-        Vector2 cursorDirection = playerToCursor.normalized;
-        Vector2 relevantNormal = Vector2.zero;
-        float strongestWallApproach = float.NegativeInfinity;
-
-        foreach (Vector2 wallNormal in solidCollisionNormals.Values)
-        {
-            float wallApproach = Vector2.Dot(cursorDirection, -wallNormal);
-            if (wallApproach <= strongestWallApproach) continue;
-
-            strongestWallApproach = wallApproach;
-            relevantNormal = wallNormal;
-        }
-
-        return relevantNormal;
-    }
-
     float GetWallCursorMultiplier(Vector2 playerToCursor)
     {
         if (IsVectorNearZero(playerToCursor)) return wallCursorMultiplier;
 
-        Vector2 cursorDirection = playerToCursor.normalized;
         float strongestWallApproach = 0f;
 
-        foreach (Vector2 wallNormal in solidCollisionNormals.Values)
+        foreach (List<Vector2> colliderNormals in solidCollisionNormals.Values)
         {
-            float wallApproach = Mathf.Max(0f, Vector2.Dot(cursorDirection, -wallNormal));
-            strongestWallApproach = Mathf.Max(strongestWallApproach, wallApproach);
+            foreach (Vector2 wallNormal in colliderNormals)
+            {
+                float wallApproach = Mathf.Max(0f, Vector2.Dot(playerToCursor.normalized, -wallNormal));
+                strongestWallApproach = Mathf.Max(strongestWallApproach, wallApproach);
+            }
         }
 
         return Mathf.Lerp(wallCursorParallelMultiplier, wallCursorMultiplier, strongestWallApproach);
@@ -353,16 +360,19 @@ public class MovePlayer : RBGetter
         if (collision.collider.CompareTag("Puk")) return;
         if (collision.contactCount == 0) return;
 
-        Vector2 combinedNormal = Vector2.zero;
+        List<Vector2> contactNormals = new(collision.contactCount);
 
         for (int i = 0; i < collision.contactCount; i++)
         {
-            combinedNormal += collision.GetContact(i).normal;
+            Vector2 normal = collision.GetContact(i).normal;
+            if (IsVectorNearZero(normal)) continue;
+
+            contactNormals.Add(normal.normalized);
         }
 
-        if (IsVectorNearZero(combinedNormal)) return;
+        if (contactNormals.Count == 0) return;
 
-        solidCollisionNormals[collision.collider] = combinedNormal.normalized;
+        solidCollisionNormals[collision.collider] = contactNormals;
         collisionNormalExpiryTimes[collision.collider] = float.PositiveInfinity;
     }
 

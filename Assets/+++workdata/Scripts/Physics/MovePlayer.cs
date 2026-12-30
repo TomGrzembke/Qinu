@@ -141,17 +141,18 @@ public class MovePlayer : RBGetter
     {
         if (dashController.IsDashing) return;
 
-        currentVirtualCursorPosition = GetVirtualMousePosition();
-
-        wallConstraints.RemoveExpired(Time.fixedTime);
-        ResetVirtualCursorOffsetWhenVisible();
-
-        if (RewardWindow.Instance != null && RewardWindow.Instance.InAbilitySelect)
+        if (IsInAbilitySelect())
         {
             ConstrainVirtualCursor();
             rb.linearVelocity = new(0, 0);
             return;
         }
+
+        wallConstraints.RemoveExpired(Time.fixedTime);
+        
+        currentVirtualCursorPosition = GetVirtualMousePosition();
+        ResetVirtualCursorOffsetWhenVisible();
+
 
         if (isReturningFromDash)
         {
@@ -169,6 +170,11 @@ public class MovePlayer : RBGetter
         UpdateVelocity(currentMoveDirection);
 
         ClampVelocity();
+    }
+
+    bool IsInAbilitySelect()
+    {
+        return RewardWindow.Instance != null && RewardWindow.Instance.InAbilitySelect;
     }
 
     void VirtualCursorDebug()

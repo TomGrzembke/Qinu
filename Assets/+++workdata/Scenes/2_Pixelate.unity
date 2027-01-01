@@ -245,6 +245,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.32825
       objectReference: {fileID: 0}
+    - target: {fileID: 2553182304082046607, guid: 32d84c5584bf3524081b56b4cb4958f3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3297768732170204122, guid: 32d84c5584bf3524081b56b4cb4958f3, type: 3}
       propertyPath: cam
       value: 
@@ -311,7 +315,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8857248945591457071, guid: 32d84c5584bf3524081b56b4cb4958f3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 8857248945591457071, guid: 32d84c5584bf3524081b56b4cb4958f3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -547,6 +551,10 @@ PrefabInstance:
     - target: {fileID: 7653865217927053990, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
       propertyPath: m_Name
       value: MainVCam
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653865217927053990, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -322,7 +322,7 @@ public class NPCNav : NavCalc
 
     bool TryReturnToOwnSide()
     {
-        if (!MinigameManager.Instance.TryGetGoalMiddle(IsRight, out Vector2 ownGoalMiddle)) return false;
+        if (!MinigameManager.Instance.TryGetGoalMiddlePoint(IsRight, out Vector2 ownGoalMiddle)) return false;
 
         Vector2 arenaMiddle = ArenaMiddle.position.RemoveZ();
         Vector2 directionToOwnGoal = ownGoalMiddle - arenaMiddle;
@@ -502,14 +502,14 @@ public class NPCNav : NavCalc
 
     bool TryGetGoalPositions(out Vector2 ownGoalMiddle, out Vector2 opponentGoalMiddle)
     {
-        bool foundOwnGoal = MinigameManager.Instance.TryGetGoalMiddle(IsRight, out ownGoalMiddle);
+        bool foundOwnGoal = MinigameManager.Instance.TryGetGoalMiddlePoint(IsRight, out ownGoalMiddle);
         if (!foundOwnGoal)
         {
             opponentGoalMiddle = default;
             return false;
         }
 
-        bool foundOpponentGoal = MinigameManager.Instance.TryGetGoalMiddle(!IsRight, out opponentGoalMiddle);
+        bool foundOpponentGoal = MinigameManager.Instance.TryGetGoalMiddlePoint(!IsRight, out opponentGoalMiddle);
         return foundOpponentGoal;
     }
 
@@ -884,7 +884,7 @@ public class NPCNav : NavCalc
             ? (characterToPuk.y > 0f ? Vector2.up : Vector2.down)
             : GetClearDirection();
 
-        if (MinigameManager.Instance.TryGetGoalMiddle(IsRight, out Vector2 ownGoalMiddle))
+        if (MinigameManager.Instance.TryGetGoalMiddlePoint(IsRight, out Vector2 ownGoalMiddle))
         {
             Vector2 directionAwayFromOwnGoal = GetGoalArenaDirection(IsRight, ownGoalMiddle);
             float requiredAwayAlignment = Mathf.Clamp(NPCSettings.MinimumSafeOwnGoalStrikeAlignment + NPCSettings.AlignmentStabilityMargin, 0f, 0.95f);
@@ -1468,7 +1468,7 @@ public class NPCNav : NavCalc
             return RigidSettings.MiddleLineMaxSpeed;
         }
 
-        if (!MinigameManager.Instance.TryGetGoalMiddle(IsRight, out Vector2 ownGoalMiddle))
+        if (!MinigameManager.Instance.TryGetGoalMiddlePoint(IsRight, out Vector2 ownGoalMiddle))
         {
             return RigidSettings.MiddleLineMaxSpeed;
         }
@@ -1602,7 +1602,7 @@ public class NPCNav : NavCalc
             return defaultPositions[Random.Range(0, defaultPositions.Length)];
         }
 
-        if (!MinigameManager.Instance.TryGetGoalMiddle(IsRight, out Vector2 ownGoalMiddle))
+        if (!MinigameManager.Instance.TryGetGoalMiddlePoint(IsRight, out Vector2 ownGoalMiddle))
         {
             return defaultPositions[Random.Range(0, defaultPositions.Length)];
         }
@@ -1670,7 +1670,7 @@ public class NPCNav : NavCalc
     void OnDrawGizmosSelected()
     {
         if (!MinigameManager.Instance) return;
-        if (!MinigameManager.Instance.TryGetGoalMiddle(IsRight, out Vector2 ownGoalMiddle)) return;
+        if (!MinigameManager.Instance.TryGetGoalMiddlePoint(IsRight, out Vector2 ownGoalMiddle)) return;
 
         Transform goalStart = IsRight ? MinigameManager.Instance.RightGoalStart : MinigameManager.Instance.LeftGoalStart;
         Transform goalEnd = IsRight ? MinigameManager.Instance.RightGoalEnd : MinigameManager.Instance.LeftGoalEnd;

@@ -66,8 +66,8 @@ public class BallTPSaveAbility : Ability
     {
         if (velocity.sqrMagnitude <= Mathf.Epsilon) return false;
 
-        bool hasLeftGoal = MinigameManager.Instance.TryGetGoalMiddle(false, out Vector2 leftGoal);
-        bool hasRightGoal = MinigameManager.Instance.TryGetGoalMiddle(true, out Vector2 rightGoal);
+        bool hasLeftGoal = MinigameManager.Instance.TryGetGoalMiddlePoint(false, out Vector2 leftGoal);
+        bool hasRightGoal = MinigameManager.Instance.TryGetGoalMiddlePoint(true, out Vector2 rightGoal);
         if (!hasLeftGoal && !hasRightGoal) return false;
 
         Vector2 playerPosition = SlotManager.PlayerObj.position;

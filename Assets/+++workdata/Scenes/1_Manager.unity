@@ -2226,6 +2226,7 @@ MonoBehaviour:
   scrollRect: {fileID: 769068490}
   scrollSpeed: 12
   padding: 16
+  afterInputFollowTime: 1.2
 --- !u!1 &1180918132
 GameObject:
   m_ObjectHideFlags: 0

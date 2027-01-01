@@ -36,6 +36,9 @@ public class TournamentManager : MonoBehaviour
     [field: SerializeField] public float WinPoints { get; private set; } = 5;
     [field: SerializeField] public float LoosePoints { get; private set; } = 5;
 
+    [SerializeField] List<int> toVillageAfterRounds = new();
+    [SerializeField] Animator openArenaDoorAnim;
+
     public static TournamentManager Instance;
 
     public event Action<float> OnPlayerMatchEnd;
@@ -105,7 +108,7 @@ public class TournamentManager : MonoBehaviour
 
                 break;
             case GameMode.NotBodi:
-                NotSpecificCharacterRound(2);
+                ExcludeCharacterRound(2);
                 break;
 
             case GameMode.Pamo:
@@ -181,7 +184,7 @@ public class TournamentManager : MonoBehaviour
         SwitchChars();
     }
 
-    void NotSpecificCharacterRound(int charIndex)
+    void ExcludeCharacterRound(int charIndex)
     {
         ClearSideLists();
         LeftPlayerAdd();
@@ -289,14 +292,26 @@ public class TournamentManager : MonoBehaviour
 
         yield return new WaitUntil(() => CheckOutOfInteraction());
 
-        if (CharStats[0].Wins != WinPoints)
-        {
-            InitializeGame();
-        }
+        TryInitializeGame();
 
         MinigameManager.Instance.ReleaseBall();
         IsResolvingRound = false;
         OnRoundCleanupFinished?.Invoke();
+    }
+
+    void TryInitializeGame()
+    {
+        if (CharStats[0].Wins == WinPoints) return;
+
+        if (toVillageAfterRounds.Contains(roundAmount))
+        {
+            openArenaDoorAnim.SetBool("IsOpen", true);
+
+            //ToDo: trigger arena reactivation system
+            return;
+        }
+
+        InitializeGame();
     }
 
     IEnumerator AfterBossFightCoroutine(int sideID)
@@ -354,13 +369,17 @@ public class TournamentManager : MonoBehaviour
         CharacterStats right0Stats = null;
 
         if (LeftPlayers.Count > 0)
+        {
             left0Stats = GetCharacterStats(LeftPlayers[0]);
+        }
 
         if (UseList(RightPlayers).Count > 0)
-            right0Stats = GetCharacterStats(UseList(RightPlayers)[0]);
+        {
 
-        if (firstMatch)
-            return left0Stats;
+            right0Stats = GetCharacterStats(UseList(RightPlayers)[0]);
+        }
+
+        if (firstMatch) return left0Stats;
 
         left0Stats.Wins += sideWon == 0 ? 1 : -1;
         left0Stats.TimesPlayed++;
@@ -436,9 +455,10 @@ public class TournamentManager : MonoBehaviour
         if (sideIndex == 0)
             return MinigameManager.Instance.DefaultPosLeft[
                 Random.Range(0, MinigameManager.Instance.DefaultPosLeft.Length)];
-        else
-            return MinigameManager.Instance.DefaultPosRight[
-                Random.Range(0, MinigameManager.Instance.DefaultPosRight.Length)];
+
+
+        return MinigameManager.Instance.DefaultPosRight[
+            Random.Range(0, MinigameManager.Instance.DefaultPosRight.Length)];
     }
 
     GameObject GetLowestPlayRate(GameObject exclude = null, GameObject exclude2 = null)
@@ -467,10 +487,12 @@ public class TournamentManager : MonoBehaviour
     CharacterStats GetCharacterStats(GameObject goSearched)
     {
         CharacterStats characterStats = new(goSearched);
+
         for (int i = 0; i < CharStats.Count; i++)
         {
-            if (CharStats[i].CharGO == goSearched)
-                characterStats = CharStats[i];
+            if (CharStats[i].CharGO != goSearched) continue;
+
+            characterStats = CharStats[i];
         }
 
         return characterStats;
@@ -509,7 +531,7 @@ public class TournamentManager : MonoBehaviour
     }
 }
 
-[System.Serializable]
+[Serializable]
 public class CharacterStats
 {
     public CharacterStats(GameObject charGO)

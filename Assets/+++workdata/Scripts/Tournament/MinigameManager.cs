@@ -39,7 +39,7 @@ public class MinigameManager : MonoBehaviour
 
     [field: SerializeField] public bool IsCageActive { get; private set; } 
 
-    public bool TryGetGoalMiddle(bool isRight, out Vector2 goalMiddle)
+    public bool TryGetGoalMiddlePoint(bool isRight, out Vector2 goalMiddle)
     {
         Transform goalStart = isRight ? RightGoalStart : LeftGoalStart;
         Transform goalEnd = isRight ? RightGoalEnd : LeftGoalEnd;
@@ -56,7 +56,7 @@ public class MinigameManager : MonoBehaviour
         Instance = this;
     }
 
-    public void Goal(int goalID, GoalParticles goalTracker = null)
+    public void Goal(int goalID, GoalParticles goalParticles = null)
     {
         bool goalInLeft = goalID == 0;
 
@@ -84,7 +84,7 @@ public class MinigameManager : MonoBehaviour
         if (!(pointCounter.x == pointsTilWin || pointCounter.y == pointsTilWin)) return;
 
         TournamentManager.Instance.SideWon(goalID == 0 ? 1 : 0);
-        goalTracker?.WonParticle();
+        goalParticles?.WonParticle();
         ResetInternal();
         AbilitySlotManager.Instance.ResetCooldowns();
     }

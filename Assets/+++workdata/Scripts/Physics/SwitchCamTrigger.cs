@@ -36,15 +36,14 @@ public class SwitchCamTrigger : MonoBehaviour
     void EvaluateSide(Collider2D collision)
     {
         if (collision != trackedPlayer) return;
-
-        Vector2 exitPosition = collision.bounds.center;
-        Vector2 crossingDirection = exitPosition - entryPosition;
-
         trackedPlayer = null;
 
         if (vcam1 == null) return;
         if (vcam2 == null) return;
         if (vcam1 == vcam2) return;
+
+        Vector2 exitPosition = collision.bounds.center;
+        Vector2 crossingDirection = exitPosition - entryPosition;
         if (crossingDirection.sqrMagnitude <= 0.0001f) return;
 
         Vector2 cameraSeparation = vcam2.transform.position - vcam1.transform.position;
@@ -55,9 +54,8 @@ public class SwitchCamTrigger : MonoBehaviour
         CinemachineVirtualCamera destinationCamera = crossing > 0f ? vcam2 : vcam1;
         CinemachineVirtualCamera otherCamera = destinationCamera == vcam1 ? vcam2 : vcam1;
 
-
-        var highestPriority = destinationCamera.Priority > otherCamera.Priority ? destinationCamera.Priority : otherCamera.Priority;
-        var lowestPriority = destinationCamera.Priority < otherCamera.Priority ? destinationCamera.Priority : otherCamera.Priority;
+        int highestPriority = Mathf.Max(destinationCamera.Priority, otherCamera.Priority);
+        int lowestPriority = Mathf.Min(destinationCamera.Priority, otherCamera.Priority);
 
         destinationCamera.Priority = highestPriority;
         otherCamera.Priority = lowestPriority;

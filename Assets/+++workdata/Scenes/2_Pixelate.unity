@@ -548,6 +548,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4859019075869493603, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
+      propertyPath: m_Priority
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7653865217927053990, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
       propertyPath: m_Name
       value: MainVCam

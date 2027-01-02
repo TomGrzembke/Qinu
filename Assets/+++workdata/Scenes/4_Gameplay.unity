@@ -1167,6 +1167,107 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &285881358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 285881359}
+  - component: {fileID: 285881361}
+  - component: {fileID: 285881360}
+  m_Layer: 0
+  m_Name: CamTriggerPathToSightValley
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &285881359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285881358}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -18.98, y: -8.81, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1507134082}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &285881360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285881358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a41cc243e1135e4bbae44ee0281c637, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwitchCamTrigger
+  vcam1: {fileID: 2000382444}
+  vcam2: {fileID: 1781874961}
+  activePriority: 20
+  inactivePriority: 0
+--- !u!60 &285881361
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285881358}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 2.0709634, y: 1}
+      - {x: -2.5758886, y: -1.0531542}
+      - {x: -3.3305607, y: -3.1868334}
+      - {x: 0.7299404, y: -1.0429192}
+      - {x: 5.69594, y: 2.6128826}
+  m_UseDelaunayMesh: 1
 --- !u!4 &295133838 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5592537986447856102, guid: 71ef0c47363dd8e4d902f3cef5d912ed, type: 3}
@@ -1228,105 +1329,6 @@ MonoBehaviour:
   fightButton: {fileID: 1456376858}
   passButton: {fileID: 2040321932}
   xButton: {fileID: 1192011769}
---- !u!1 &329363851
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 329363852}
-  - component: {fileID: 329363854}
-  - component: {fileID: 329363853}
-  m_Layer: 0
-  m_Name: CamTriggerInVillage
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &329363852
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329363851}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.3, y: -3.7, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1417260641}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &329363853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329363851}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f951a5a2c6e79046964bd29c7310f07, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VcamPriorityTrigger
-  vcam: {fileID: 2000382444}
-  priorityIncrease: 2
---- !u!60 &329363854
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329363851}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 2.2868829, y: 15.250756}
-      - {x: -35.359993, y: 12.265012}
-      - {x: -33.015457, y: -13.672471}
-      - {x: 4.9159284, y: -14.477985}
-      - {x: 3.3926134, y: -1.0643587}
-  m_UseDelaunayMesh: 1
 --- !u!4 &343745503 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6477723844891083208, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
@@ -3585,7 +3587,7 @@ GameObject:
   - component: {fileID: 878378662}
   - component: {fileID: 878378663}
   m_Layer: 0
-  m_Name: CamTriggerToVillage
+  m_Name: CamTriggerArenaToPath
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3599,12 +3601,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 878378660}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -7.66, y: -9.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1417260641}
+  m_Father: {fileID: 1507134082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &878378662
 PolygonCollider2D:
@@ -3653,10 +3655,10 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: 2.0709634, y: 1}
-      - {x: -18.950031, y: 1.2530639}
-      - {x: -11.531363, y: -5.7913713}
-      - {x: 4.4840875, y: -5.733203}
-      - {x: 3.3926134, y: -1.0643587}
+      - {x: -1.282794, y: 0.9268987}
+      - {x: -1.3690481, y: 0.04331875}
+      - {x: 1.0184207, y: -0.26094818}
+      - {x: 2.2581744, y: 0.3221779}
   m_UseDelaunayMesh: 1
 --- !u!114 &878378663
 MonoBehaviour:
@@ -3667,11 +3669,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 878378660}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f951a5a2c6e79046964bd29c7310f07, type: 3}
+  m_Script: {fileID: 11500000, guid: 7a41cc243e1135e4bbae44ee0281c637, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VcamPriorityTrigger
-  vcam: {fileID: 1781874961}
-  priorityIncrease: 2
+  m_EditorClassIdentifier: Assembly-CSharp::SwitchCamTrigger
+  vcam1: {fileID: 1781874961}
+  vcam2: {fileID: 1662594890}
+  activePriority: 20
+  inactivePriority: 0
 --- !u!1 &881469839
 GameObject:
   m_ObjectHideFlags: 0
@@ -6167,9 +6171,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 878378661}
-  - {fileID: 329363852}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1422784879
@@ -6652,7 +6654,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4859019075869493603, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
       propertyPath: m_Priority
-      value: 9
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4859019075869493603, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
+      propertyPath: m_Lens.OrthographicSize
+      value: 9.2
       objectReference: {fileID: 0}
     - target: {fileID: 7653865217927053990, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
       propertyPath: m_Name
@@ -6844,6 +6850,8 @@ Transform:
   - {fileID: 1486391525}
   - {fileID: 2000382442}
   - {fileID: 1781874960}
+  - {fileID: 878378661}
+  - {fileID: 285881359}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1507303695
@@ -7550,6 +7558,17 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 2355124419760385123, guid: 1c8826e1cd2201943a8bed1fa40aedff, type: 3}
   m_PrefabInstance: {fileID: 2405039697391964354}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1662594890 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4859019075869493603, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
+  m_PrefabInstance: {fileID: 1486391524}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1667384514
 GameObject:
   m_ObjectHideFlags: 0
@@ -9122,6 +9141,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4859019075869493603, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
       propertyPath: m_Priority
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4859019075869493603, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}
+      propertyPath: m_Lens.OrthographicSize
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7653865217927053990, guid: f743e4338e74a0c4f9a22ba398de1d85, type: 3}

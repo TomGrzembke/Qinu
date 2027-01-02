@@ -274,7 +274,12 @@ public class TournamentManager : MonoBehaviour
             Cleanup2v2(sideID);
         }
 
+        firstMatch = false;
+        
         yield return new WaitUntil(() => CheckOutOfInteraction());
+
+
+        if (TryOpenDoor()) yield break;
 
         if (!firstMatch && CharStats[0].Wins != WinPoints)
         {
@@ -288,29 +293,32 @@ public class TournamentManager : MonoBehaviour
             }
         }
 
-        firstMatch = false;
-
         yield return new WaitUntil(() => CheckOutOfInteraction());
 
         TryInitializeGame();
 
         MinigameManager.Instance.ReleaseBall();
-        IsResolvingRound = false;
         OnRoundCleanupFinished?.Invoke();
+    }
+
+    bool TryOpenDoor()
+    {
+        if (toVillageAfterRounds.Contains(roundAmount))
+        {
+            openArenaDoorAnim.SetBool("IsOpen", true);
+
+            //ToDo: trigger arena reactivation system
+            return true;
+        }
+
+        return false;
     }
 
     void TryInitializeGame()
     {
         if (CharStats[0].Wins == WinPoints) return;
 
-        if (toVillageAfterRounds.Contains(roundAmount))
-        {
-            openArenaDoorAnim.SetBool("IsOpen", true);
-
-            //ToDo: trigger arena reactivation system
-            return;
-        }
-
+        IsResolvingRound = false;
         InitializeGame();
     }
 
